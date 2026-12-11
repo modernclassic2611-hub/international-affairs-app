@@ -1,7 +1,8 @@
 name: 국가참고자료 자동 작성
 on:
   schedule:
-    - cron: '0 18 * * *'   # 03:00 KST, between the 15:00 and 06:00 updates
+    - cron: '23 18 * * *'  # 03:23 KST
+    - cron: '53 19 * * *'  # 04:53 KST, retry if GitHub skipped the first (nothing to do = no cost)
   workflow_dispatch:
     inputs:
       count:

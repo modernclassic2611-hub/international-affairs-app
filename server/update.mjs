@@ -12,6 +12,8 @@ const batch=Math.max(0,parseInt(process.env.BATCH||'0',10)||0);
 const cdir=path.join(here,'..','docs','countries'),idxPath=path.join(cdir,'index.json');
 const cfg=fs.existsSync(path.join(here,'config.json'))?JSON.parse(fs.readFileSync(path.join(here,'config.json'),'utf8')):{};
 const prev=fs.existsSync(dataPath)?JSON.parse(fs.readFileSync(dataPath,'utf8')):{};
+// GitHub sometimes skips scheduled runs, so the workflow has retry times; a retry does nothing if today's update already ran
+if(process.env.SCHEDULED==='true'&&!country&&!batch&&prev.lastRunAt&&Date.now()-Date.parse(prev.lastRunAt)<8*3600e3){console.log('already updated at',prev.lastRunAt,'- skipping');process.exit(0)}
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome'});
 const page=await browser.newPage();
 page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('[page]',m.text().slice(0,300))});
