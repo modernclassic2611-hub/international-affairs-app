@@ -42,10 +42,11 @@ async function buildOne(c){
   return page.evaluate(async c=>{const ia=window.__ia,co=ia.findCountry(c);if(!co)return {err:'unknown country: '+c};ia.st.data.countries={};
     await ia.buildRef(co);const r=ia.st.data.countries?.[co.c];return r?{r}:{err:document.querySelector('#refMsg').textContent}},c);
 }
-// Korea's key partners and hot spots first, then everyone else
+// major countries (Jay 12-11: only these, in this order)
 const PRIORITY='US JP CN RU KP PL UA GB FR DE AU CA IN ID PH VN TH MY SG TR SA AE QA EG IL IR IQ NO SE FI RO CZ NL IT ES NZ MN KZ UZ BR MX CL PE CO ZA NG KE ET PK BD'.split(' ');
 if(batch){
-  const all=await page.evaluate(()=>window.__ia.COUNTRIES.map(x=>x.c));
+  const known=new Set(await page.evaluate(()=>window.__ia.COUNTRIES.map(x=>x.c)));
+  const all=PRIORITY.filter(c=>known.has(c)); // Jay 12-11: major countries only, not all 193
   const age=c=>index[c]?Date.parse(index[c].createdAt):0,rank=c=>{const i=PRIORITY.indexOf(c);return i<0?999:i};
   const STALE=90*864e5;
   const todo=all.filter(c=>!index[c]||Date.now()-age(c)>STALE).sort((a,b)=>(!!index[a]-!!index[b])||rank(a)-rank(b)||age(a)-age(b)).slice(0,batch);
