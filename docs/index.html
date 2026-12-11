@@ -47,6 +47,8 @@ h2{font-size:22px;line-height:1.25;margin:0 0 6px}h3{font-size:15px;margin:22px 
 .card{background:var(--panel);border-radius:14px}
 /* map */
 .mapcard{padding:8px 8px 4px;margin-bottom:18px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--panel);margin:0 0 16px}.seg button{border:0;background:none;min-height:40px;padding:6px 16px;border-radius:9px;font-weight:700;cursor:pointer;color:var(--mute)}.seg button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.off td{vertical-align:top;text-align:left}.off td.c{text-align:center}.off .ph{width:84px;height:104px;object-fit:cover;border:1px solid #ccc;display:block;margin:0 auto}.off .noph{width:84px;height:104px;border:1px dashed #bbb;display:grid;place-items:center;color:#999;font-size:11px;margin:0 auto}.off .pos{font-weight:800;display:block;margin-bottom:2px}.off ul{margin:0;padding-left:14px}.off small{color:#666}.off .phc{font-size:9.5px;color:#888;display:block;margin-top:2px}
 .wb{padding:16px 18px;margin-bottom:12px}.wbh{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:0;cursor:pointer;font-weight:800;font-size:18px;text-align:left}.wbh .num{font-size:24px}
 .wbl{font-weight:700;margin:6px 0 4px}.wb p{margin:6px 0}.atkbox{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--hover)}.atkbox b{font-size:14px;color:var(--brick)}
 .atk{margin:4px 0 0;padding-left:18px;font-size:14.5px}.atk li{margin:3px 0}
@@ -173,7 +175,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
   <a href="#map" data-v="map"><svg><use href="#i-map"/></svg>국제정세</a>
   <a href="#list" data-v="list"><svg><use href="#i-list"/></svg>지도·순위</a>
   <a href="#reports" data-v="reports"><svg><use href="#i-doc"/></svg>싱크탱크 보고서</a>
-  <a href="#countries" data-v="countries"><svg><use href="#i-book"/></svg>국가참고자료</a>
+  <a href="#countries" data-v="countries"><svg><use href="#i-book"/></svg>참고자료</a>
   <a href="#settings" data-v="settings"><svg><use href="#i-gear"/></svg>설정</a>
  </nav>
  <button class="themebtn" id="sideTheme" type="button"><svg><use href="#i-moon"/></svg><span>다크 모드</span></button>
@@ -193,11 +195,12 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
   <div class="card ledger" id="ledger"></div></section>
  <section class="view hide" id="v-reports"><h1>싱크탱크 보고서</h1>
   <div class="filters" id="repFilter" role="group" aria-label="지역 거르기"></div><div class="card" id="repList"></div></section>
- <section class="view hide" id="v-countries"><h1>국가참고자료</h1><p class="sub">국가를 고르면 공개 자료를 검색해 4쪽 양식(개황 · 국방현황 · 국방협력 · 방산협력)으로 정리합니다. 모든 내용에 근거 번호가 붙고, 검색으로 확인되지 않은 항목은 비워 둡니다.</p>
+ <section class="view hide" id="v-countries"><h1>참고자료</h1><p class="sub">국가를 고르면 공개 자료를 검색해 국가참고자료 4쪽(개황 · 국방현황 · 국방협력 · 방산협력)과 군 주요직위자 현황을 정리합니다. 모든 내용에 근거 번호가 붙고, 검색으로 확인되지 않은 항목은 비워 둡니다.</p>
   <div class="card form noprint"><div class="inline adm"><input id="refQ" type="text" list="refList" placeholder="국가 이름 (예: 폴란드)" autocomplete="off"><datalist id="refList"></datalist><button class="btn" id="refGo" type="button">참고자료 만들기</button></div>
   <p class="note" id="refMsg" style="margin:8px 0 0"></p>
   <div class="filters" id="refSaved" style="margin-top:12px"></div>
   <div class="inline hide" id="refTools" style="margin-top:10px"><button class="btn ghost" id="refPrint" type="button">인쇄 · PDF 저장</button><button class="btn ghost adm" id="refRedo" type="button">다시 만들기</button><button class="btn ghost adm" id="refDel" type="button">삭제</button></div></div>
+  <div class="seg noprint hide" id="refSeg" role="tablist"><button type="button" role="tab" data-sub="doc" aria-selected="true">국가참고자료</button><button type="button" role="tab" data-sub="off" aria-selected="false">군 주요직위자 현황</button></div>
   <div id="refDoc"></div></section>
 
  <section class="view hide" id="v-settings"><h1>설정</h1>
@@ -244,7 +247,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
   <p class="note">평가 결과와 추세 기록은 이 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우기 전이나 다른 기기로 옮길 때 파일로 내보내 두세요. API 키는 파일에 넣지 않습니다.</p>
   <p><button class="btn" id="exportBtn" type="button">내보내기</button> <button class="btn" id="importBtn" type="button">가져오기</button><input type="file" id="importFile" accept=".json,application/json" hidden> <span class="note" id="bakMsg"></span></p>
   </div>
-  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v01</p>
+  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v02</p>
   <div class="adm"><p>매일 한국 시간 <b>06:00</b>과 <b>15:00</b>이 지나면, 앱이 열려 있거나 다음에 열 때 자동으로 업데이트합니다. 앱이 닫혀 있는 동안에는 돌지 않습니다.</p></div><p class="vw">운영자가 매일 한국 시간 <b>06:00</b>과 <b>15:00</b>에 서버에서 업데이트합니다. 앱을 열면 최신 결과를 자동으로 받고, 열어 둔 동안에는 15분마다 확인합니다.</p>
   <div class="adm"><h3>무료 한도</h3><p>무료 등급은 모델마다 하루 20회, 분당 5~10회로 제한됩니다. 그래서 지역을 4묶음으로 나눠 한 번에 평가하고(4회), 싱크탱크 보고서는 다른 모델로 2회 찾습니다. 분당 한도에 걸리면 앱이 기다렸다가 다시 시도하고, 하루 한도를 다 쓰면 멈춘 뒤 초기화 시각을 알려 줍니다. 다음 업데이트는 오래된 지역부터 채웁니다.</p></div>
   <h3>뉴스</h3><p>Google Gemini가 Google 검색으로 최근 72시간 보도를 찾습니다. <b>신뢰 언론사 목록</b>(설정에서 수정 가능)에 있는 매체의 기사만 남기고, 나머지는 화면에 보이지 않게 걸러냅니다. 신뢰 매체 기사를 하나도 찾지 못한 지역은 평가 신뢰도를 '낮음'으로 표시합니다.</p>
@@ -388,7 +391,7 @@ function trustedByName(name){const n=String(name||'').toLowerCase().replace(/[\s
 
 /* ---- render ---- */
 const VIEWS=['map','list','reports','countries','settings'];
-const TITLES={map:'국제정세',list:"지도·순위",reports:'싱크탱크 보고서',countries:'국가참고자료',method:'평가 방법',settings:'설정'};
+const TITLES={map:'국제정세',list:"지도·순위",reports:'싱크탱크 보고서',countries:'참고자료',method:'평가 방법',settings:'설정'};
 function statusHTML(short){
   const d=st.data,p=[];
   p.push(d.lastRunAt?`마지막 업데이트 ${kst(d.lastRunAt)}`:'아직 업데이트 전');
@@ -863,6 +866,50 @@ ${part===2?'- 고위급 교류·협정·수출계약은 날짜와 함께 공식 
 다른 말 없이 JSON 하나만 출력하세요:
 ${schema}`;
 }
+function offPrompt(co){
+  return `당신은 한국 국방부의 자료 담당관입니다. 오늘은 ${kstDate(Date.now())}(한국 시간)입니다. ${co.ko}(${co.en}) 군의 현직 주요직위자 현황을 작성합니다.
+Google 검색으로 공개 자료를 찾아 확인한 사실만 쓰세요.
+대상 직위(그 나라에 있는 것만, 현직자): 국방장관, 합참의장(또는 총참모장·국방군 사령관 등 군 최고 지휘관), 육군·해군·공군 참모총장(또는 사령관), 그 밖에 해병대·우주군·국경수비대 등 독립 군종의 최고 지휘관.
+절대 규칙:
+- 검색에서 실제로 확인한 내용만 씁니다. 추측·기억으로 채우지 마세요. 확인 못 한 칸은 빈 문자열, 목록은 빈 배열.
+- 현직 여부는 최신 공식 발표·보도로 확인하세요. 교체가 보도되었으면 새 인물을 쓰고 참고사항에 취임 시기를 적으세요.
+- 성명_영은 영문 표기(원어 표기가 다르면 괄호로 병기), 성명_한은 한글 표기(외교부·국방부·연합뉴스 표기 우선).
+- 생년월일은 YYYY.M.D, 모르면 연도만. 임관년도는 YYYY. 주요경력은 최신순 3~5개, "'YY 직책" 형식. 참고사항은 취임 시기, 방한·한국 관련 이력 등 1~2개.
+- 각 인물의 "s"에 근거 자료 번호를 넣고 sources에 발행 기관·제목·주소·날짜를 쓰세요. 우선 출처: 해당국 국방부·군 공식 사이트, 대한민국 국방부·외교부, NATO, 연합뉴스·Reuters·AP 등.
+다른 말 없이 JSON 하나만 출력하세요:
+{"officials":[{"직위":"","계급":"","성명_한":"","성명_영":"","생년월일":"","임관년도":"","주요경력":[""],"참고사항":[""],"s":[]}],
+"sources":[{"id":1,"publisher":"발행 기관","title":"자료 제목","url":"자료 주소","date":"YYYY-MM-DD"}]}`;
+}
+// photos and birth dates from Wikidata (Wikimedia Commons images are public and freely licensed)
+async function wikidataPerson(name,co){
+  const q=String(name||'').replace(/\s*\(.*?\)\s*/g,' ').trim();if(!q)return null;
+  try{const a=await (await fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=en&type=item&limit=5&format=json&origin=*`)).json();
+    const ids=(a.search||[]).map(x=>x.id);if(!ids.length)return null;
+    const b=await (await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=claims|descriptions|labels|sitelinks&languages=en|ko&format=json&origin=*`)).json();
+    const fold=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    for(const id of ids){const e=b.entities?.[id];if(!e)continue;const cl=e.claims||{};
+      if(!(cl.P31||[]).some(c=>c.mainsnak?.datavalue?.value?.id==='Q5'))continue;
+      const d=fold(e.descriptions?.en?.value),lab=fold(e.labels?.en?.value);
+      if(lab!==fold(q)&&!fold(q).split(' ').every(w=>lab.includes(w)))continue;
+      if(!/(military|general|admiral|officer|army|navy|air force|minister|marshal|commander|politician|chief)/.test(d)&&!d.includes(fold(co.en)))continue;
+      const t=cl.P569?.[0]?.mainsnak?.datavalue?.value;let birth='';
+      if(t){const m=String(t.time).match(/^\+?(\d{4})-(\d\d)-(\d\d)/);if(m)birth=t.precision>=11?`${+m[1]}.${+m[2]}.${+m[3]}`:m[1]}
+      const img=cl.P18?.[0]?.mainsnak?.datavalue?.value;
+      return {qid:id,url:`https://www.wikidata.org/wiki/${id}`,birth,photo:img?`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(img)}?width=240`:'',photoPage:img?`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(img.replace(/ /g,'_'))}`:'',ko:e.labels?.ko?.value||''}}
+  }catch(e){}
+  return null;
+}
+async function buildOfficials(co,msg){
+  let res=null,model='';
+  for(const m of searchChain(st.settings.model)){if(hitDaily(m))continue;msg(`군 주요직위자 공개 자료 검색 중 (${m})`);
+    try{res=await gemini(offPrompt(co),m,s=>msg(`분당 한도 대기 ${s}초`));model=m;break}catch(e){if(e instanceof DailyLimit)continue;throw e}}
+  if(!res)return null;
+  const o=parseJSON(res.text);const v=verifyRef({p1:{list:(Array.isArray(o.officials)?o.officials:[]).filter(x=>x&&x['직위'])},sources:o.sources},res.chunks);
+  const list=(v.sec.p1?.list||[]).filter(Boolean);
+  for(const p of list){msg(`사진·생년월일 확인 중: ${p['성명_영']||p['성명_한']||p['직위']}`);
+    const w=await wikidataPerson(p['성명_영'],co);if(!w)continue;p.wd=w;if(!p['생년월일']&&w.birth){p['생년월일']=w.birth;p.birthWD=true}}
+  return {list,sources:v.sources,dropped:v.dropped,model,createdAt:new Date().toISOString()};
+}
 const hostOf=u=>{try{return new URL(u).hostname.toLowerCase().replace(/^www\./,'')}catch(e){return ''}};
 function verifyRef(o,chunks){
   const doms=new Set(chunks.map(c=>String(c.title||'').toLowerCase().replace(/^www\./,'').trim()).filter(Boolean));
@@ -884,7 +931,7 @@ function verifyRef(o,chunks){
   const used=new Set();JSON.stringify(out,(k,v)=>{if(k==='s'&&Array.isArray(v))v.forEach(n=>used.add(n));return v});
   return {sec:out,sources:Object.fromEntries(Object.entries(srcs).filter(([id])=>used.has(+id))),dropped};
 }
-let refBusy=false,refSel=null;
+let refBusy=false,refSel=null,refSub='doc';
 async function buildRef(co){
   if(refBusy)return;if(!st.settings.key){$('#refMsg').innerHTML='먼저 <a href="#settings">설정</a>에서 Gemini API 키를 넣어 주세요.';return}
   refBusy=true;renderRefCtl();
@@ -907,7 +954,8 @@ async function buildRef(co){
       const re=x=>Array.isArray(x)?x.map(re):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,y])=>[k,k==='s'?y.map(n=>map[n]).filter(Boolean):re(y)])):x;
       parts.push({sec:re(v.sec),sources:Object.fromEntries(Object.entries(v.sources).map(([id,s])=>[map[id],s])),dropped:v.dropped,model});
     }
-    const r={c:co.c,ko:co.ko,en:co.en,createdAt:new Date().toISOString(),wb,model:[...new Set(parts.map(p=>p.model))].join(', '),
+    let off=null;try{off=await buildOfficials(co,msg)}catch(e){console.warn('officials',e)}
+    const r={off,c:co.c,ko:co.ko,en:co.en,createdAt:new Date().toISOString(),wb,model:[...new Set(parts.map(p=>p.model))].join(', '),
       sec:Object.assign({},...parts.map(p=>p.sec)),sources:Object.assign({},...parts.map(p=>p.sources)),dropped:parts.reduce((a,p)=>a+p.dropped,0)};
     (st.data.countries=st.data.countries||{})[co.c]=r;save();refSel=co.c;
     msg(`완성했습니다. 근거가 검색에서 확인되지 않은 ${r.dropped}개 항목은 비워 두었습니다.`);
@@ -935,7 +983,7 @@ function renderRef(){
   const all=st.data.countries||{};
   $('#refSaved').innerHTML=Object.values(all).sort((a,b)=>a.ko.localeCompare(b.ko,'ko')).map(r=>`<button class="fchip" data-ref="${esc(r.c)}" aria-pressed="${refSel===r.c}">${esc(r.ko)}</button>`).join('')||'<span class="note">아직 만든 국가참고자료가 없습니다.</span>';
   const r=all[refSel];
-  if(!r){box.innerHTML='';$('#refTools').classList.add('hide');return}
+  if(!r){box.innerHTML='';$('#refTools').classList.add('hide');$('#refSeg').classList.add('hide');return}
   $('#refTools').classList.remove('hide');
   const s=r.sec,src=r.sources,wb=r.wb||{},p1=s.p1||{},p2=s.p2||{},p3=s.p3||{},p4=s.p4||{},co=r;
   const area=wb.area?`${fmtKo(wb.area.v)}㎢ (한반도의 약 ${(wb.area.v/KOREA_AREA).toFixed(1)}배)`:null;
@@ -960,7 +1008,20 @@ function renderRef(){
     <h4>□ 주요 무기체계 수출계약 현황</h4>${ex.length?`<table class="rt"><tr><th>구분</th><th>총괄계약</th><th>체결 현황</th><th>추진 현황</th></tr>${ex.map(x=>`<tr><td>${esc(x['구분'])}${cite(x.s,src)}</td><td>${esc(x['총괄']||'')}</td><td class="l">${(x['체결']||[]).map(y=>'• '+esc(y)).join('<br>')}</td><td class="l">${(x['추진']||[]).map(y=>'• '+esc(y)).join('<br>')}</td></tr>`).join('')}</table>`:`<p class="ind">${NA}</p>`}
     <h4>□ 최근 방산협력 동향 및 발전 방향</h4>${bullets(p4['동향'],src,'○')}`;
   const wbSrc=Object.keys(wb).length?'<div><span class="cite wb">WB</span> World Bank, World Development Indicators (앱이 직접 조회)</div>':'';
+  $('#refSeg').classList.remove('hide');$('#refSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sub===refSub));
+  if(refSub==='off'){box.innerHTML=offSheet(r);return}
   box.innerHTML=cover+sheet(1,`${co.ko} 개황`,co,pg1,wbSrc+srcList(r,['p1']))+sheet(2,`${co.ko} 국방현황`,co,pg2,wbSrc+srcList(r,['p2']))+sheet(3,`한·${co.ko} 국방협력 현황`,co,pg3,srcList(r,['p3']))+sheet(4,`한·${co.ko} 방산협력 현황`,co,pg4,srcList(r,['p4']));
+}
+function offSheet(r){
+  const o=r.off;if(!o)return `<section class="sheet"><div class="sh-head"><span class="ttl">${esc(r.ko)} 군 주요직위자 현황</span></div><p>${VIEWER?'아직 이 국가의 주요직위자 현황이 없습니다.':'이 국가의 주요직위자 현황이 아직 없습니다. "다시 만들기"를 누르면 함께 만듭니다.'}</p></section>`;
+  const src=o.sources||{};const cell=t=>t&&String(t).trim()?esc(t):'';
+  const li=a=>(a||[]).filter(x=>String(x||'').trim()).map(x=>`<li>${esc(x)}</li>`).join('');
+  const rows=o.list.map(p=>{const w=p.wd||{};const ph=w.photo?`<a href="${esc(w.photoPage)}" target="_blank" rel="noopener"><img class="ph" src="${esc(w.photo)}" alt="${esc(p['성명_한']||p['성명_영'])}" loading="lazy" referrerpolicy="no-referrer"></a><span class="phc">Wikimedia Commons</span>`:'<div class="noph">공개 사진<br>미확인</div>';
+    return `<tr><td class="c">${ph}</td><td class="c"><span class="pos">${cell(p['직위'])}</span>${cell(p['계급'])}</td><td><b>${cell(p['성명_한'])}</b><br><small>${cell(p['성명_영'])}</small>${cite(p.s,src)}</td><td class="c">${cell(p['생년월일'])}${p.birthWD&&w.url?` <a class="cite wb" href="${esc(w.url)}" target="_blank" rel="noopener">WD</a>`:''}</td><td class="c">${cell(p['임관년도'])}</td><td><ul>${li(p['주요경력'])}</ul></td><td><ul>${li(p['참고사항'])}</ul></td></tr>`}).join('');
+  const used=Object.entries(src).map(([n,s])=>`<div><span class="cite">${n}</span> ${esc(s.publisher)}${s.title?`, 「${esc(s.title)}」`:''}${s.date?`, ${esc(s.date)}`:''} <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(hostOf(s.url))}</a></div>`).join('')+(o.list.some(p=>p.wd)?'<div><span class="cite wb">WD</span> Wikidata · 사진: Wikimedia Commons (사진을 누르면 저작권 정보)</div>':'');
+  return `<section class="sheet off"><div class="sh-head"><span class="tag">참고</span><span class="ttl">${esc(r.ko)} 군 주요직위자 현황</span></div><p class="note2" style="padding:0;margin:0 0 8px">${esc(kst(o.createdAt))} 기준 · 공개 자료로 확인된 내용만 적었습니다. 빈칸은 공개 자료 미확인.</p>
+  ${o.list.length?`<table class="rt"><tr><th>사진</th><th>계급</th><th>성명</th><th>생년월일</th><th>임관년도</th><th>주요경력</th><th>참고사항</th></tr>${rows}</table>`:`<p class="ind">${NA}</p>`}
+  ${used?`<div class="srcs"><b>출처</b>${used}</div>`:''}<div class="foot">${esc(r.ko)} 주요직위자</div></section>`;
 }
 function renderRefCtl(){const b=$('#refGo');if(b){b.disabled=refBusy;b.textContent=refBusy?'만드는 중…':'참고자료 만들기'}const rb=$('#refRedo');if(rb)rb.disabled=refBusy}
 $('#refList').innerHTML=COUNTRIES.map(x=>`<option value="${esc(x.ko)}">${esc(x.en)}</option>`).join('');
@@ -970,7 +1031,7 @@ $('#refQ').addEventListener('keydown',e=>{if(e.key==='Enter')$('#refGo').click()
 $('#refRedo').addEventListener('click',()=>{const r=st.data.countries?.[refSel];if(r)buildRef(findCountry(r.c)||r)});
 $('#refPrint').addEventListener('click',()=>window.Android?.print?window.Android.print():window.print());
 $('#refDel').addEventListener('click',()=>{if(!refSel)return;delete st.data.countries[refSel];refSel=null;save();renderRef();$('#refMsg').textContent='삭제했습니다.'});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ref]');if(b){refSel=b.dataset.ref;renderRef()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ref]');if(b){refSel=b.dataset.ref;renderRef()}const t=e.target.closest('[data-sub]');if(t){refSub=t.dataset.sub;renderRef()}});
 
 /* ---- settings ---- */
 function fillSettings(){const s=st.settings;$('#key').value=s.key;$('#model').value=s.model;$('#rmodel').value=s.rmodel||'gemini-2.5-flash';$('#lite').value=s.lite??'gemini-3.1-flash-lite';$('#auto').checked=!!s.auto;$('#notify').checked=!!s.notify;$('#kws').value=s.keywords||'';$('#mail').value=s.mail;$('#srcs').value=s.sources;$('#tanks').value=s.tanks}
