@@ -46,7 +46,8 @@ async function buildOne(c){
 const PRIORITY='US JP CN RU KP TW PL UA GB FR DE AU CA IN ID PH VN TH MY SG TR SA AE QA EG IL IR IQ NO SE FI RO CZ NL IT ES NZ MN KZ UZ BR MX CL PE CO ZA NG KE ET PK BD'.split(' ');
 if(batch){
   const known=new Set(await page.evaluate(()=>window.__ia.COUNTRIES.map(x=>x.c)));
-  const all=PRIORITY.filter(c=>known.has(c)); // Jay 12-11: major countries only, not all 193
+  const major=await page.evaluate(()=>window.__ia.MAJOR||null);
+  const all=(major||PRIORITY).filter(c=>known.has(c)); // Jay 12-11: 51 major countries only (list kept in the app as MAJOR)
   const age=c=>index[c]?Date.parse(index[c].createdAt):0,rank=c=>{const i=PRIORITY.indexOf(c);return i<0?999:i};
   const STALE=90*864e5;
   const todo=all.filter(c=>!index[c]||Date.now()-age(c)>STALE).sort((a,b)=>(!!index[a]-!!index[b])||rank(a)-rank(b)||age(a)-age(b)).slice(0,batch);
