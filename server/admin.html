@@ -250,7 +250,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
   <p class="note">평가 결과와 추세 기록은 이 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우기 전이나 다른 기기로 옮길 때 파일로 내보내 두세요. API 키는 파일에 넣지 않습니다.</p>
   <p><button class="btn" id="exportBtn" type="button">내보내기</button> <button class="btn" id="importBtn" type="button">가져오기</button><input type="file" id="importFile" accept=".json,application/json" hidden> <span class="note" id="bakMsg"></span></p>
   </div>
-  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v04</p>
+  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v05</p>
   <div class="adm"><p>매일 한국 시간 <b>06:00</b>과 <b>15:00</b>이 지나면, 앱이 열려 있거나 다음에 열 때 자동으로 업데이트합니다. 앱이 닫혀 있는 동안에는 돌지 않습니다.</p></div><p class="vw">운영자가 매일 한국 시간 <b>06:00</b>과 <b>15:00</b>에 서버에서 업데이트합니다. 앱을 열면 최신 결과를 자동으로 받고, 열어 둔 동안에는 15분마다 확인합니다.</p>
   <div class="adm"><h3>무료 한도</h3><p>무료 등급은 모델마다 하루 20회, 분당 5~10회로 제한됩니다. 그래서 지역을 4묶음으로 나눠 한 번에 평가하고(4회), 싱크탱크 보고서는 다른 모델로 2회 찾습니다. 분당 한도에 걸리면 앱이 기다렸다가 다시 시도하고, 하루 한도를 다 쓰면 멈춘 뒤 초기화 시각을 알려 줍니다. 다음 업데이트는 오래된 지역부터 채웁니다.</p></div>
   <h3>뉴스</h3><p>Google Gemini가 Google 검색으로 최근 72시간 보도를 찾습니다. <b>신뢰 언론사 목록</b>(설정에서 수정 가능)에 있는 매체의 기사만 남기고, 나머지는 화면에 보이지 않게 걸러냅니다. 신뢰 매체 기사를 하나도 찾지 못한 지역은 평가 신뢰도를 '낮음'으로 표시합니다.</p>
@@ -936,7 +936,9 @@ function verifyRef(o,chunks){
 }
 let refBusy=false,refSel=null,refSub='doc',refIndex={},refCache={};
 // donation link lives in docs/support.json ({"url":"...","label":"..."}) so it can change without a new app version
-async function loadSupport(){try{const r=await fetch('support.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();const u=safeUrl(j.url);if(!u)return;
+async function loadSupport(){try{const r=await fetch('support.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();const u=safeUrl(j.url);if(!u&&!j.enabled)return;
+  if(!u){for(const id of ['supportBtn','supportBtn2']){const a=document.getElementById(id);a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent='후원 준비 중';a.style.opacity='.55';a.style.cursor='default'}
+    $('#supportBox').classList.remove('hide');$('#supportSet').classList.remove('hide');return}
   for(const id of ['supportBtn','supportBtn2']){const a=document.getElementById(id);a.href=u;if(j.label)a.textContent=String(j.label).slice(0,30)}
   $('#supportBox').classList.remove('hide');$('#supportSet').classList.remove('hide')}catch(e){}}
 async function loadRefIndex(){try{const r=await fetch('countries/index.json?t='+Date.now(),{cache:'no-store'});if(r.ok){refIndex=await r.json();refCache={};renderRef()}}catch(e){}}
