@@ -1,4 +1,5 @@
 plugins { id 'com.android.application' }
+def vc = Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
 android {
     namespace 'io.github.modernclassic2611.intlaffairs'
     compileSdk 35
@@ -6,8 +7,8 @@ android {
         applicationId 'io.github.modernclassic2611.intlaffairs'
         minSdk 24
         targetSdk 35
-        versionCode (System.getenv('VERSION_CODE') ?: '1') as int
-        versionName '1.0.' + (System.getenv('VERSION_CODE') ?: '1')
+        versionCode vc
+        versionName "1.0.${vc}"
     }
     buildTypes { release { minifyEnabled false } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
