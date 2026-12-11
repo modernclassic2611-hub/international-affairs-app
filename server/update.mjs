@@ -8,6 +8,8 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const dataPath=path.join(here,'..','docs','data.json');
 const key=process.env.GEMINI_API_KEY;if(!key){console.error('GEMINI_API_KEY secret is missing');process.exit(1)}
 const country=(process.env.COUNTRY||'').trim();
+const batch=Math.max(0,parseInt(process.env.BATCH||'0',10)||0);
+const cdir=path.join(here,'..','docs','countries'),idxPath=path.join(cdir,'index.json');
 const cfg=fs.existsSync(path.join(here,'config.json'))?JSON.parse(fs.readFileSync(path.join(here,'config.json'),'utf8')):{};
 const prev=fs.existsSync(dataPath)?JSON.parse(fs.readFileSync(dataPath,'utf8')):{};
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome'});
@@ -25,22 +27,42 @@ function parseRss(xml){
     return {title,url:dec(g(/<link>([\s\S]*?)<\/link>/)),source,domain,date:isNaN(d)?'':d.toISOString().slice(0,10)}}).filter(a=>a.title&&a.url&&a.domain);
 }
 let ok;
-if(!country){
+if(!country&&!batch){
   const regs=await page.evaluate(()=>window.__ia.REGIONS.map(r=>({id:r.id,url:window.__ia.gnews(r)})));const feeds={};
   for(const r of regs){try{const res=await fetch(r.url,{headers:{'user-agent':'Mozilla/5.0 (ia-updater)'}});feeds[r.id]=res.ok?parseRss(await res.text()).slice(0,15):[]}catch(e){feeds[r.id]=[]}console.log('rss',r.id,feeds[r.id].length)}
   await page.evaluate(f=>{window.__iaFeeds=f},feeds);
 }
-if(country){
-  ok=await page.evaluate(async c=>{const ia=window.__ia,co=ia.findCountry(c);if(!co)return 'unknown country: '+c;const before=ia.st.data.countries?.[co.c]?.createdAt;await ia.buildRef(co);const r=ia.st.data.countries?.[co.c];return r&&r.createdAt!==before?true:document.querySelector('#refMsg').textContent},country);
+// 국가참고자료 live in docs/countries/<ISO2>.json (+ index.json), not in data.json, so the app stays light
+fs.mkdirSync(cdir,{recursive:true});
+const index=fs.existsSync(idxPath)?JSON.parse(fs.readFileSync(idxPath,'utf8')):{};
+function saveCountry(r){fs.writeFileSync(path.join(cdir,r.c+'.json'),JSON.stringify(r));index[r.c]={c:r.c,ko:r.ko,en:r.en,createdAt:r.createdAt,off:!!r.off?.list?.length};
+  fs.writeFileSync(idxPath,JSON.stringify(index));console.log('saved country',r.c,r.ko)}
+let migrated=false;if(prev.countries&&Object.keys(prev.countries).length){for(const r of Object.values(prev.countries))if(!index[r.c]||index[r.c].createdAt<r.createdAt)saveCountry(r);migrated=true}
+async function buildOne(c){
+  return page.evaluate(async c=>{const ia=window.__ia,co=ia.findCountry(c);if(!co)return {err:'unknown country: '+c};ia.st.data.countries={};
+    await ia.buildRef(co);const r=ia.st.data.countries?.[co.c];return r?{r}:{err:document.querySelector('#refMsg').textContent}},c);
+}
+// Korea's key partners and hot spots first, then everyone else
+const PRIORITY='US JP CN RU KP PL UA GB FR DE AU CA IN ID PH VN TH MY SG TR SA AE QA EG IL IR IQ NO SE FI RO CZ NL IT ES NZ MN KZ UZ BR MX CL PE CO ZA NG KE ET PK BD'.split(' ');
+if(batch){
+  const all=await page.evaluate(()=>window.__ia.COUNTRIES.map(x=>x.c));
+  const age=c=>index[c]?Date.parse(index[c].createdAt):0,rank=c=>{const i=PRIORITY.indexOf(c);return i<0?999:i};
+  const STALE=90*864e5;
+  const todo=all.filter(c=>!index[c]||Date.now()-age(c)>STALE).sort((a,b)=>(!!index[a]-!!index[b])||rank(a)-rank(b)||age(a)-age(b)).slice(0,batch);
+  console.log('batch',todo.join(' '),'| done',Object.keys(index).length,'/',all.length);let n=0,fails=0;
+  for(const c of todo){const t0=Date.now();const o=await buildOne(c);if(o.r){saveCountry(o.r);n++}else{fails++;console.log('country failed',c,o.err);if(/한도|limit|quota|API key|credit|billing|PERMISSION/i.test(o.err||''))break}
+    console.log(c,Math.round((Date.now()-t0)/1000)+'s')}
+  ok=n>0||!todo.length?true:'no country built ('+fails+' failed)';
+}else if(country){
+  const o=await buildOne(country);if(o.r){saveCountry(o.r);ok=true}else ok=o.err;
 }else{
   ok=await page.evaluate(async()=>{const ia=window.__ia,b=ia.st.data.lastRunAt;await ia.runAll();return ia.st.data.lastRunAt!==b?true:(ia.st.data.lastError||'nothing updated')});
 }
-const data=await page.evaluate(()=>{const {usage,_got,...d}=window.__ia.st.data;return d});
+const data=await page.evaluate(()=>{const {usage,_got,countries,...d}=window.__ia.st.data;return d});
 await browser.close();
 if(ok!==true){console.error('update failed:',ok);process.exit(1)}
-if(!country){try{await enrichNews(data)}catch(e){console.log('news enrich skipped:',e.message)}}
-fs.writeFileSync(dataPath,JSON.stringify(data));
-console.log('wrote',dataPath,country?'country '+country:'regions '+Object.keys(data.regions||{}).length,'at',data.lastRunAt);
+if(!country&&!batch){try{await enrichNews(data)}catch(e){console.log('news enrich skipped:',e.message)}}
+if(!country&&!batch||migrated){fs.writeFileSync(dataPath,JSON.stringify(country||batch?{...prev,countries:undefined}:data));console.log('wrote',dataPath,'regions',Object.keys(data.regions||{}).length,'at',data.lastRunAt)}
 
 // ---- news: real article address, Korean title and a short Korean summary written only from the article text ----
 const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';

@@ -1,0 +1,41 @@
+name: 국가참고자료 자동 작성
+on:
+  schedule:
+    - cron: '0 18 * * *'   # 03:00 KST, between the 15:00 and 06:00 updates
+  workflow_dispatch:
+    inputs:
+      count:
+        description: '이번에 만들 국가 수'
+        required: false
+        default: '10'
+permissions:
+  contents: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  countries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: server
+        run: npm install --no-audit --no-fund
+      - name: Build country references
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BATCH: ${{ github.event.inputs.count || '10' }}
+        run: node server/update.mjs
+      - name: Publish result
+        if: always()
+        run: |
+          git config user.name "ia-updater"
+          git config user.email "ia-updater@users.noreply.github.com"
+          git add docs/countries docs/data.json
+          git diff --cached --quiet || git commit -m "countries: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push
