@@ -252,7 +252,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
   <p class="note">평가 결과와 추세 기록은 이 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우기 전이나 다른 기기로 옮길 때 파일로 내보내 두세요. API 키는 파일에 넣지 않습니다.</p>
   <p><button class="btn" id="exportBtn" type="button">내보내기</button> <button class="btn" id="importBtn" type="button">가져오기</button><input type="file" id="importFile" accept=".json,application/json" hidden> <span class="note" id="bakMsg"></span></p>
   </div>
-  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v08</p>
+  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v09</p>
   <div class="adm"><p>매일 한국 시간 <b>06:00</b>과 <b>15:00</b>이 지나면, 앱이 열려 있거나 다음에 열 때 자동으로 업데이트합니다. 앱이 닫혀 있는 동안에는 돌지 않습니다.</p></div><p class="vw">운영자가 매일 한국 시간 <b>06:00</b>과 <b>15:00</b>에 서버에서 업데이트합니다. 앱을 열면 최신 결과를 자동으로 받고, 열어 둔 동안에는 15분마다 확인합니다.</p>
   <div class="adm"><h3>무료 한도</h3><p>무료 등급은 모델마다 하루 20회, 분당 5~10회로 제한됩니다. 그래서 지역을 4묶음으로 나눠 한 번에 평가하고(4회), 싱크탱크 보고서는 다른 모델로 2회 찾습니다. 분당 한도에 걸리면 앱이 기다렸다가 다시 시도하고, 하루 한도를 다 쓰면 멈춘 뒤 초기화 시각을 알려 줍니다. 다음 업데이트는 오래된 지역부터 채웁니다.</p></div>
   <h3>뉴스</h3><p>Google Gemini가 Google 검색으로 최근 72시간 보도를 찾습니다. <b>신뢰 언론사 목록</b>(설정에서 수정 가능)에 있는 매체의 기사만 남기고, 나머지는 화면에 보이지 않게 걸러냅니다. 신뢰 매체 기사를 하나도 찾지 못한 지역은 평가 신뢰도를 '낮음'으로 표시합니다.</p>
@@ -293,7 +293,7 @@ const safeUrl=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const LV=[[80,'위기','l5'],[60,'심각','l4'],[40,'경계','l3'],[20,'주의','l2'],[0,'안정','l1']];
 const lv=s=>LV.find(x=>(+s||0)>=x[0]);
-const FN=[['conflict','무력충돌 강도','실제 교전·공습·사상자의 규모와 빈도'],['escalation','확전 위험','새 전선, 핵·미사일, 해상 봉쇄 등 판이 커질 신호'],['diplomacy','외교 교착','협상·휴전이 멈췄거나 무너진 정도 (진전이 있으면 낮음)'],['powers','강대국 개입','미·중·러 등 강대국의 직접 관여와 대립'],['korea','한국 영향','안보·에너지·교역·교민 등 한국에 미치는 파급']];
+const FN=[['conflict','무력충돌 강도','교전·공습 사망자 규모와 빈도 (UCDP 사망자 기준·HIIK 강도 단계 참고)'],['escalation','확전 위험','전선 확대, 민간인 피해 증가, 국가 간 충돌·핵·미사일 등 판이 커질 신호 (ACLED 분쟁 지수 참고)'],['diplomacy','외교 교착','협상·휴전이 멈췄거나 무너진 정도, 진전이 있으면 낮음 (Crisis Group CrisisWatch 추세 참고)'],['powers','강대국 개입','미·중·러 등 외부 강대국의 군사 지원·직접 관여·대립 (UCDP 국제화된 분쟁 개념 참고)'],['korea','한국 영향','한국 안보·에너지·교역·교민에 미치는 파급']];
 const REGIONS=[
  {id:'korea',en:'"North Korea" OR "South Korea"',iso:[408,410],at:[127.8,38.6],name:'한반도',scope:'북한 핵·미사일, 북러 협력, 남북관계',q:'북한 핵·미사일, 북러 군사협력, 남북관계, 한미동맹',oa:'North Korea'},
  {id:'taiwan',en:'Taiwan China OR "US-China"',iso:[158],at:[121,21],name:'대만해협·미중',scope:'대만, 미중 전략경쟁',q:'대만해협 군사 동향, 미중 관계(무역·외교·군사)',oa:'Taiwan Strait China'},
@@ -483,7 +483,7 @@ function renderDossier(){
   ${links?`<div class="links" style="margin-top:8px">${links}</div>`:''}
   ${r.drivers?.length?`<h3>핵심 동향</h3><ul class="pl">${li(r.drivers,x=>`<li>${esc(x)}</li>`)}</ul>`:''}
   ${r.watch?.length?`<h3>앞으로 볼 것</h3><ul class="pl">${li(r.watch,x=>`<li>${esc(x)}</li>`)}</ul>`:''}
-  <details class="finfo"><summary><h3>점수 구성</h3><span class="ibtn" aria-label="점수 기준 보기">i</span></summary><div class="fbox"><p>요소마다 0~20점, 합계 100점입니다. 80점 이상 위기 · 60 심각 · 40 경계 · 20 주의 · 그 아래 안정.</p><ul>${FN.map(([k,n,d])=>`<li><b>${n}</b> — ${d}</li>`).join('')}</ul><p class="note">새로 확인된 사실이 없으면 직전 점수를 유지하고, 한 번에 요소당 최대 2점(근거가 있으면 6점)까지만 바뀝니다.</p></div></details>${FN.map(([k,n])=>`<div class="f"><span>${n}</span><span class="bar"><i style="width:${(+fx[k]||0)*5}%"></i></span><span class="num">${esc(fx[k]??'-')}/20</span></div>`).join('')}
+  <details class="finfo"><summary><h3>점수 구성</h3><span class="ibtn" aria-label="점수 기준 보기">i</span></summary><div class="fbox"><p>요소마다 0~20점, 합계 100점입니다. 80점 이상 위기 · 60 심각 · 40 경계 · 20 주의 · 그 아래 안정.</p><ul>${FN.map(([k,n,d])=>`<li><b>${n}</b> — ${d}</li>`).join('')}</ul><p class="note">UCDP(웁살라대 분쟁자료)·HIIK(하이델베르크 국제분쟁연구소)·ACLED·Crisis Group의 분쟁 강도·추세 기준을 고려하여 평가했습니다. 한국 영향은 한국 안보·경제 관점에서 평가합니다.</p><p class="note">새로 확인된 사실이 없으면 직전 점수를 유지하고, 한 번에 요소당 최대 2점(근거가 있으면 6점)까지만 바뀝니다.</p></div></details>${FN.map(([k,n])=>`<div class="f"><span>${n}</span><span class="bar"><i style="width:${(+fx[k]||0)*5}%"></i></span><span class="num">${esc(fx[k]??'-')}/20</span></div>`).join('')}
   ${r.change_reason?`<p class="note">점수 변화 이유: ${esc(r.change_reason)}</p>`:r.damped?'<p class="note">새로 확인된 사실이 없어 점수 변화를 작게 제한했습니다.</p>':''}
   <h3>추세</h3>${spark(r.history)}
   <h3>싱크탱크 보고서</h3>${(st.data.reports[r.id]||[]).length?`<div class="card" style="background:transparent">${(st.data.reports[r.id]||[]).slice(0,4).map(x=>repItem({...x,rname:''})).join('')}</div>`:'<p class="note">이번 회차에 찾은 보고서가 없습니다.</p>'}
@@ -689,7 +689,12 @@ ${blocks}
 - 기사 후보 목록이 있는 지역은 news를 그 목록에서만 고르고, 고른 기사의 번호를 "i"에, 제목의 자연스러운 한국어 번역을 "ko"에 넣으세요(title·url은 비워도 됩니다). 목록에 없는 기사는 넣지 마세요. 평가 근거는 Google 검색으로 더 찾아도 됩니다.
 - 점수 일관성: 직전 요소 점수에서 출발하세요. 직전 평가 이후 새로 확인된 사실이 있을 때만 해당 요소를 바꾸고, 그 사실(날짜 포함)을 change_reason에 한 문장으로 쓰세요. 새로운 사실이 없으면 직전 점수를 그대로 쓰고 change_reason은 빈 문자열로 두세요.
 
-점수 요소(각 0~20 정수): conflict=무력충돌 강도, escalation=확전 위험, diplomacy=외교 교착(진전이 있으면 낮게), powers=강대국 개입, korea=한국에 미치는 영향.
+점수 요소(각 0~20 정수). UCDP(웁살라대 분쟁자료)·HIIK(하이델베르크 분쟁연구소)·ACLED·Crisis Group의 기준을 고려해 아래 구간에 맞춰 매기세요.
+- conflict(무력충돌 강도): 0=폭력 없음(HIIK 1~2단계) / 1~5=산발적 폭력, 연간 교전 사망 25명 미만 수준(HIIK 3) / 6~10=소규모 무력분쟁, 연간 25~999명 수준(UCDP minor, HIIK 3~4) / 11~15=전쟁, 연간 1,000명 이상 수준(UCDP war, HIIK 4~5) / 16~20=고강도 전쟁, 월 수천 명 사상·대규모 공습(HIIK 5, ACLED 극단).
+- escalation(확전 위험): 0=신호 없음 / 5=긴장 고조 발언·군사 시위 / 10=새 전선·민간인 피해 증가·확산(ACLED 확산·민간인 위험 상승) / 15=국가 간 직접 충돌 위험, 미사일·장거리 타격 / 20=핵 위협 또는 지역 전면전 임박.
+- diplomacy(외교 교착): 0=합의 이행·협상 순항(CrisisWatch '개선') / 10=협상 정체 / 20=협상 결렬·휴전 붕괴(CrisisWatch '악화').
+- powers(강대국 개입): 0=외부 개입 없음 / 10=강대국의 무기·자금 지원(UCDP 국제화된 분쟁) / 20=강대국 군대의 직접 교전 또는 강대국 간 군사 대치.
+- korea(한국 영향): 0=영향 없음 / 10=교역·에너지·교민에 간접 영향 / 20=한국에 대한 직접 군사 위협.
 ${keywords().length?`사용자 관심 키워드: ${keywords().join(', ')} — 해당 지역과 관련 있으면 관련 뉴스를 꼭 찾아 news에 넣으세요.\n`:''}검색으로 확인한 사실만 쓰고, 날짜와 수치는 출처 그대로 쓰세요. 문장은 한국어(기사 제목은 원문 그대로).
 다른 말 없이 JSON 하나만 출력하세요. 키는 위 지역 id(${ids.join(', ')})입니다:
 {"regions":{"<지역id>":{"headline":"한 줄 요약","change_reason":"","summary":"4~6문장","brief":"2~3문장","attacks":["공격·피해 현황 (출처, M.D)"],"factors":{"conflict":0,"escalation":0,"diplomacy":0,"powers":0,"korea":0},"drivers":["3~5개"],"watch":["2~4개"],"news":[{"i":"기사 후보 번호(있을 때)","title":"기사 원제목","ko":"기사 제목 한국어 번역","source":"매체 이름","domain":"매체 도메인","date":"YYYY-MM-DD","url":"기사 주소(확실할 때만)"}],"papers":[관련 있는 논문 후보 번호 최대 3개],"korea_note":"한국(안보·경제·교민)에 대한 영향 한 문장, 개조식 명사형 종결(예: '…로 한국 안보에 부정적 요인으로 작용', '…로 대중 수출에 긍정적 영향으로 작용')","confidence":"높음|보통|낮음"}}}`;
@@ -718,7 +723,7 @@ function applyRegion(id,o,chunks,papers,model){
   const prev=st.data.regions[id];
   const factors={};for(const [k] of FN)factors[k]=clamp(o.factors?.[k]);
   const reason=String(o.change_reason||'').trim().slice(0,300);let damped=false;
-  if(prev&&has(prev)&&prev.factors&&Date.now()-Date.parse(prev.updatedAt)<4*864e5){
+  if(prev&&has(prev)&&prev.factors&&prev.sv===2&&Date.now()-Date.parse(prev.updatedAt)<4*864e5){ // sv: scoring rubric version; a new rubric may recalibrate once
     const cap=reason?6:2; // without a stated new fact, a factor may move at most 2 points
     for(const [k] of FN){const pv=+prev.factors[k]||0,d=factors[k]-pv;if(Math.abs(d)>cap){factors[k]=pv+Math.sign(d)*cap;damped=true}}
   }
@@ -744,7 +749,7 @@ function applyRegion(id,o,chunks,papers,model){
   if(!news.length)conf='낮음';
   const pick=Array.isArray(o.papers)?o.papers.map(Number).filter(i=>Number.isInteger(i)&&papers[i]).slice(0,3).map(i=>papers[i]):[];
   st.data.regions[id]={score,delta:prev&&has(prev)?score-prev.score:null,factors,
-    change_reason:reason,damped,headline:String(o.headline||''),summary:String(o.summary||''),brief:String(o.brief||'').slice(0,600),attacks:strs(o.attacks,6).filter(a=>/\([^)]*\)\s*$/.test(a)),korea_note:String(o.korea_note||'').slice(0,300),drivers:strs(o.drivers,6),watch:strs(o.watch,5),
+    change_reason:reason,damped,sv:2,headline:String(o.headline||''),summary:String(o.summary||''),brief:String(o.brief||'').slice(0,600),attacks:strs(o.attacks,6).filter(a=>/\([^)]*\)\s*$/.test(a)),korea_note:String(o.korea_note||'').slice(0,300),drivers:strs(o.drivers,6),watch:strs(o.watch,5),
     news:news.map(({d,...x})=>x),links,dropped,papers:pick.length?pick:(prev?.papers||[]),confidence:conf,model,
     history:[...(prev?.history||[]),{t:now,score}].slice(-60),updatedAt:now};
 }
