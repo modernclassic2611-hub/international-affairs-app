@@ -8,9 +8,12 @@
 <meta name="apple-mobile-web-app-title" content="국제정세">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#121110);--panel:light-dark(#fff,#1f1c1a);--side:light-dark(#141210,#0b0a09);--sideink:#ece8e2;--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#5f5a53,#a39d94);--rule:light-dark(#d6d1ca,#34302c);--brick:light-dark(#c8371e,#ff6a4d);--hover:light-dark(#f3f1ee,#292522);
---l1:light-dark(#8faa9b,#5f7a6c);--l2:light-dark(#d9b45a,#b8923c);--l3:light-dark(#e08a3c,#d27a2e);--l4:light-dark(#c8371e,#e0533a);--l5:light-dark(#7a1408,#a8200d);
---sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light;--sideink:#ece8e2;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--bg:#e7e4df;--panel:#fff;--side:#141210;--ink:#141210;--mute:#5f5a53;--rule:#d6d1ca;--brick:#c8371e;--hover:#f3f1ee;--l1:#8faa9b;--l2:#d9b45a;--l3:#e08a3c;--l4:#c8371e;--l5:#7a1408;--x1:#e9e6e1;--x2:#fff;--x3:#fff;--x4:#f6f4f1;--x5:#ffe08a;--x6:#ece9e4;--x7:#2f6b45}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121110;--panel:#1f1c1a;--side:#0b0a09;--ink:#ece8e2;--mute:#a39d94;--rule:#34302c;--brick:#ff6a4d;--hover:#292522;--l1:#5f7a6c;--l2:#b8923c;--l3:#d27a2e;--l4:#e0533a;--l5:#a8200d;--x1:#2b2724;--x2:#121110;--x3:#121110;--x4:#1a1816;--x5:#6b5300;--x6:#2e2a26;--x7:#7fc79a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121110;--panel:#1f1c1a;--side:#0b0a09;--ink:#ece8e2;--mute:#a39d94;--rule:#34302c;--brick:#ff6a4d;--hover:#292522;--l1:#5f7a6c;--l2:#b8923c;--l3:#d27a2e;--l4:#e0533a;--l5:#a8200d;--x1:#2b2724;--x2:#121110;--x3:#121110;--x4:#1a1816;--x5:#6b5300;--x6:#2e2a26;--x7:#7fc79a}}
+.orig{font-size:13px;color:var(--mute);margin-top:2px}
+.themebtn{display:flex;align-items:center;gap:10px;margin:8px 0 0;width:100%;min-height:40px;padding:6px 12px;border-radius:10px;border:0;background:rgba(255,255,255,.07);color:inherit;font-weight:600;cursor:pointer}.themebtn svg{width:20px;height:20px}
+
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Schibsted Grotesk",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
@@ -44,17 +47,17 @@ h2{font-size:22px;line-height:1.25;margin:0 0 6px}h3{font-size:15px;margin:22px 
 .card{background:var(--panel);border-radius:14px}
 /* map */
 .mapcard{padding:8px 8px 4px;margin-bottom:18px}
-.fig{position:relative;height:clamp(240px,42vw,500px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig .land{fill:light-dark(#e9e6e1,#2b2724);stroke:light-dark(#fff,#121110);stroke-width:.5}
-.fig .reg{cursor:pointer;stroke:light-dark(#fff,#121110);stroke-width:.6}.fig .reg.on{stroke:var(--ink);stroke-width:1.6}
-.fig .sea{fill:light-dark(#f6f4f1,#1a1816)}
+.fig{position:relative;height:clamp(200px,42vw,500px)}.fig .lead{stroke:var(--ink);stroke-width:1.2;opacity:.55}.fig .dot{fill:var(--ink)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .land{fill:var(--x1);stroke:var(--x2);stroke-width:.5}
+.fig .reg{cursor:pointer;stroke:var(--x3);stroke-width:.6}.fig .reg.on{stroke:var(--ink);stroke-width:1.6}
+.fig .sea{fill:var(--x4)}
 .brief{padding:16px 18px;margin:0 0 18px}.brief h3{margin:0 0 8px;color:var(--ink);font-size:16px}
 .brief ol{margin:0;padding-left:1.3em}.brief li{margin:6px 0}.brief li button{border:0;background:none;padding:0;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .alert{padding:12px 16px;margin:0 0 14px;border-left:5px solid var(--brick);display:flex;flex-direction:column;gap:4px}.alert b{color:var(--brick)}
 .alert button{border:0;background:none;padding:0;text-align:left;cursor:pointer;font-weight:600}
 .kw{padding:4px 18px}.kw .k{padding:12px 0;border-top:1px solid var(--rule)}.kw .k:first-child{border-top:0}
 .kw .k b{display:inline-block;margin-bottom:4px}.kw ul{margin:0;padding-left:1.1em;font-size:14px}.kw li{margin:3px 0}.kw a{color:var(--ink)}
-mark{background:light-dark(#ffe08a,#6b5300);color:inherit;border-radius:3px;padding:0 2px}
+mark{background:var(--x5);color:inherit;border-radius:3px;padding:0 2px}
 .pin.alert-pin rect{stroke:var(--brick);stroke-width:3}
 @media(prefers-reduced-motion:no-preference){.pin.alert-pin rect{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{stroke-width:7;stroke-opacity:.35}}}
 .pin{cursor:pointer}.pin rect{stroke:var(--panel);stroke-width:1.5}.pin text{font:700 12px "Noto Sans KR",sans-serif;fill:#fff;pointer-events:none}.pin.on rect{stroke:var(--ink);stroke-width:2.5}
@@ -71,7 +74,7 @@ mark{background:light-dark(#ffe08a,#6b5300);color:inherit;border-radius:3px;padd
 .rk{color:var(--mute);font-size:14px}.nm{font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sc{font-size:24px;font-weight:700;text-align:right;line-height:1}
 .hl{grid-column:2/4;font-size:14px;color:var(--mute);line-height:1.45}
-.bar{grid-column:2/4;height:7px;background:light-dark(#ece9e4,#2e2a26);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px}
+.bar{grid-column:2/4;height:7px;background:var(--x6);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px}
 .chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;color:#fff;white-space:nowrap}
 .l1{background:var(--l1)}.l2{background:var(--l2);color:#241a00}.l3{background:var(--l3);color:#1d0f00}.l4{background:var(--l4)}.l5{background:var(--l5)}.l0{background:var(--rule);color:var(--ink)}
 .dl{font-size:13px;color:var(--mute);white-space:nowrap}.up{color:var(--brick)}
@@ -112,7 +115,7 @@ textarea{min-height:140px;font-family:ui-monospace,monospace;font-size:13px}
 .btn{font-weight:700;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink)}
 .prog{padding:12px 16px;font-size:14px}.prog .pt{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.prog .bar{height:6px;margin-top:8px}.prog .bar i{background:var(--ink)}
-.ok{color:light-dark(#2f6b45,#7fc79a)}.err{color:var(--brick)}
+.ok{color:var(--x7)}.err{color:var(--brick)}
 table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
 .empty{padding:28px}
 .tabbar{display:none}
@@ -123,8 +126,8 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
 .rep a{color:var(--ink);font-weight:700;text-underline-offset:3px}.rep p{margin:6px 0 0;font-size:15px}
 .rep .rm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute);margin-top:6px}
 @media(max-width:1180px){.app{grid-template-columns:220px minmax(0,1fr)}.detail{display:none}
-  body.sheet .detail{display:block;position:fixed;inset:0;z-index:30;border:0;padding:0 18px calc(40px + var(--sab))}
-  body.sheet .sheetbar{display:flex}}
+  body.sheeton .detail{display:block;position:fixed;inset:0;z-index:30;border:0;padding:0 18px calc(40px + var(--sab))}
+  body.sheeton .sheetbar{display:flex}}
 @media(max-width:760px){
   .app{display:block;height:auto}
   .side{display:none}
@@ -143,8 +146,9 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
 .sheetbar{position:sticky;top:0;z-index:2;background:var(--panel);align-items:center;gap:8px;padding:calc(8px + var(--sat)) 0 8px;margin-bottom:6px;border-bottom:1px solid var(--rule)}
 .back{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 12px 0 4px;border:0;background:none;font-weight:700;cursor:pointer}.back svg{width:24px;height:24px}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:no-preference){body.sheet .detail{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.4}}}
-</style></head>
+@media(prefers-reduced-motion:no-preference){body.sheeton .detail{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.4}}}
+</style>
+<script>try{const t=localStorage.getItem("ia_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/></symbol>
@@ -154,6 +158,8 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 11v6M12 7.5v.5"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
 <symbol id="i-ref" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/></symbol>
 
 </svg>
@@ -167,10 +173,11 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
   <a href="#countries" data-v="countries"><svg><use href="#i-book"/></svg>국가참고자료</a>
   <a href="#settings" data-v="settings"><svg><use href="#i-gear"/></svg>설정</a>
  </nav>
+ <button class="themebtn" id="sideTheme" type="button"><svg><use href="#i-moon"/></svg><span>다크 모드</span></button>
  <div class="status" id="status"></div>
 </aside>
 <div class="main" id="main">
- <header class="topbar"><div><div class="ttl" id="tbTitle">국제정세</div><div class="st" id="tbStatus"></div></div><button class="icon" id="tbRun" aria-label="지금 업데이트"><svg><use href="#i-ref"/></svg></button></header>
+ <header class="topbar"><div><div class="ttl" id="tbTitle">국제정세</div><div class="st" id="tbStatus"></div></div><div style="display:flex;gap:8px"><button class="icon" id="tbTheme" aria-label="화면 모드 바꾸기"><svg><use href="#i-moon"/></svg></button><button class="icon" id="tbRun" aria-label="지금 업데이트"><svg><use href="#i-ref"/></svg></button></div></header>
  <div class="prog card hide" id="prog" aria-live="polite" style="margin:16px clamp(14px,3vw,36px) 0"></div>
  <section class="view" id="v-map">
   <h1 id="hl">국제정세</h1><p class="sub" id="hlsub">지역을 누르면 정세 평가가 열립니다.</p>
@@ -206,6 +213,8 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
   <label class="chk"><input type="checkbox" id="auto"> 06시·15시 자동 업데이트</label></div>
   <p class="vw" id="apkLink"><a class="btn ghost" href="intl-affairs.apk" download>안드로이드 앱 받기 (APK)</a></p>
   <p class="vw note">이 앱은 운영자가 매일 06:00·15:00(한국 시간)에 업데이트한 결과를 받아서 보여 줍니다. API 키가 필요 없습니다. 아래 설정은 이 기기에만 저장됩니다.</p>
+  <label for="theme">화면 모드</label>
+  <select id="theme"><option value="auto">자동 (휴대폰·컴퓨터 설정 따름)</option><option value="light">라이트</option><option value="dark">다크</option></select>
   <label class="chk"><input type="checkbox" id="notify"> 급변 알림 받기 (점수가 크게 오르거나 '위기'가 된 지역을 브라우저 알림으로)</label>
   <label for="kws">관심 키워드</label>
   <p class="note" style="margin:0 0 6px">쉼표나 줄바꿈으로 구분합니다. 예: 호르무즈, 북한 미사일, 대만 봉쇄. <span class="adm">업데이트할 때 검색에도 반영하고, </span>국제정세 화면에 관련 기사·보고서를 모아 보여 줍니다.</p>
@@ -231,7 +240,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
   <p class="note">평가 결과와 추세 기록은 이 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우기 전이나 다른 기기로 옮길 때 파일로 내보내 두세요. API 키는 파일에 넣지 않습니다.</p>
   <p><button class="btn" id="exportBtn" type="button">내보내기</button> <button class="btn" id="importBtn" type="button">가져오기</button><input type="file" id="importFile" accept=".json,application/json" hidden> <span class="note" id="bakMsg"></span></p>
   </div>
-  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v12</p>
+  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v13</p>
   <div class="adm"><p>매일 한국 시간 <b>06:00</b>과 <b>15:00</b>이 지나면, 앱이 열려 있거나 다음에 열 때 자동으로 업데이트합니다. 앱이 닫혀 있는 동안에는 돌지 않습니다.</p></div><p class="vw">운영자가 매일 한국 시간 <b>06:00</b>과 <b>15:00</b>에 서버에서 업데이트합니다. 앱을 열면 최신 결과를 자동으로 받고, 열어 둔 동안에는 15분마다 확인합니다.</p>
   <div class="adm"><h3>무료 한도</h3><p>무료 등급은 모델마다 하루 20회, 분당 5~10회로 제한됩니다. 그래서 지역을 4묶음으로 나눠 한 번에 평가하고(4회), 싱크탱크 보고서는 다른 모델로 2회 찾습니다. 분당 한도에 걸리면 앱이 기다렸다가 다시 시도하고, 하루 한도를 다 쓰면 멈춘 뒤 초기화 시각을 알려 줍니다. 다음 업데이트는 오래된 지역부터 채웁니다.</p></div>
   <h3>뉴스</h3><p>Google Gemini가 Google 검색으로 최근 72시간 보도를 찾습니다. <b>신뢰 언론사 목록</b>(설정에서 수정 가능)에 있는 매체의 기사만 남기고, 나머지는 화면에 보이지 않게 걸러냅니다. 신뢰 매체 기사를 하나도 찾지 못한 지역은 평가 신뢰도를 '낮음'으로 표시합니다.</p>
@@ -400,7 +409,7 @@ const keywords=()=>String(st.settings.keywords||'').split(/[,\n]/).map(x=>x.trim
 function hi(text,k){let out=esc(String(text||''));for(const w of k.split(/\s+/).filter(x=>x.length>=2)){const re=new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');out=out.replace(re,m=>'<mark>'+m+'</mark>')}return out}
 function kwMatches(k){const out=[],ws=k.toLowerCase().split(/\s+/).filter(Boolean),m=x=>{const s=String(x||'').toLowerCase();return ws.every(w=>s.includes(w))};
   for(const r of regionList()){if(!has(r))continue;
-    for(const n of r.news||[])if(m(n.title))out.push({rid:r.id,rn:r.name,kind:n.source,text:n.title,url:n.url});
+    for(const n of r.news||[])if(m(n.title+' '+(n.ko||'')))out.push({rid:r.id,rn:r.name,kind:n.source,text:n.ko||n.title,url:n.url});
     for(const x of [r.headline,...(r.drivers||[]),...(r.watch||[])])if(m(x))out.push({rid:r.id,rn:r.name,kind:'평가',text:x});
     if(m(r.summary)&&!out.some(o=>o.rid===r.id))out.push({rid:r.id,rn:r.name,kind:'요약',text:r.headline});
     for(const x of st.data.reports[r.id]||[])if(m(x.title)||m(x.summary))out.push({rid:r.id,rn:r.name,kind:x.org,text:x.title,url:x.url});}
@@ -455,7 +464,7 @@ function renderDossier(){
   const r=regionList().find(x=>x.id===sel)||scored()[0]||regionList()[0];
   if(!has(r)){$('#dossier').innerHTML=`<h2>${esc(r.name)}</h2><p class="note">${esc(r.scope)}</p><p>아직 평가 전입니다. ${VIEWER?'다음 업데이트를 기다려 주세요.':st.settings.key?'"지금 업데이트"를 누르면 수집과 평가를 시작합니다.':'<a href="#settings">설정</a>에서 Gemini API 키를 넣은 뒤 "지금 업데이트"를 누르세요.'}</p>`;return}
   const l=lv(r.score),fx=r.factors||{};
-  const news=li(r.news,x=>{const u=safeUrl(x.url),q=titleSearch(x.title);return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:`<a href="${esc(q)}" target="_blank" rel="noopener">${esc(x.title)}</a>`}<small><span class="badge">${esc(x.source)}</span>${x.date?esc(x.date):''}${x.verified===false?'<span title="이 매체가 이번 검색 결과에 없어 기사 주소를 확인하지 못했습니다. 제목으로 검색합니다.">· 주소 미확인, 제목 검색</span>':x.verified?'<span>· 검색 확인</span>':''}${u?` <a href="${esc(q)}" target="_blank" rel="noopener">제목 검색</a>`:''}</small></li>`})||'<li class="note">신뢰 언론사 목록에 있는 매체의 기사를 찾지 못했습니다.</li>';
+  const news=li(r.news,x=>{const u=safeUrl(x.url),q=titleSearch(x.title);return `<li><a href="${esc(u||q)}" target="_blank" rel="noopener">${esc(x.ko||x.title)}</a>${x.ko?`<div class="orig">${esc(x.title)}</div>`:''}<small><span class="badge">${esc(x.source)}</span>${x.date?esc(x.date):''}${x.verified===false?'<span title="이 매체가 이번 검색 결과에 없어 기사 주소를 확인하지 못했습니다. 제목으로 검색합니다.">· 주소 미확인, 제목 검색</span>':x.verified?'<span>· 검색 확인</span>':''}</small></li>`})||'<li class="note">신뢰 언론사 목록에 있는 매체의 기사를 찾지 못했습니다.</li>';
   const links=li(r.links,x=>{const u=safeUrl(x.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title||'링크')}</a>`:''});
   const papers=li(r.papers,x=>{const u=safeUrl(x.url);return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}<small>${esc(x.venue||'')}${x.date?' · '+esc(x.date):''}${x.cites?' · 인용 '+esc(x.cites):''}</small></li>`})||'<li class="note">이번 회차에 관련 논문을 찾지 못했습니다.</li>';
   $('#dossier').innerHTML=`<div class="dhead"><div><h2>${esc(r.name)}</h2><span class="chip ${l[2]}">${l[1]}</span> <span class="note">${esc(r.scope)}</span>${r.confidence?`<div class="note">평가 신뢰도 ${esc(r.confidence)}${r.dropped?` · 비신뢰 출처 ${esc(r.dropped)}건 제외`:''}</div>`:''}</div><div class="big num">${esc(r.score)}</div></div>
@@ -489,6 +498,18 @@ function renderProg(){
   $('#prog').classList.remove('hide');
   $('#prog').innerHTML=`<div class="pt"><b>업데이트 중 · ${done}/${prog.length} 지역</b><span class="note">${cur?esc(cur.name+' — '+cur.msg):'마무리 중'}</span></div><div class="bar"><i style="width:${Math.round(done/prog.length*100)}%"></i></div>`;
 }
+/* theme */
+const themeMQ=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':themeMQ.matches};
+function setTheme(t){try{t==='auto'?localStorage.removeItem('ia_theme'):localStorage.setItem('ia_theme',t)}catch(e){}
+  if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;syncTheme()}
+function syncTheme(){const d=isDark(),ic=d?'#i-sun':'#i-moon',lb=d?'라이트 모드':'다크 모드';
+  for(const id of ['sideTheme','tbTheme']){const b=document.getElementById(id);if(!b)continue;b.querySelector('use').setAttribute('href',ic);b.setAttribute('aria-label',lb+'로 바꾸기');const sp=b.querySelector('span');if(sp)sp.textContent=lb}
+  const sel=document.getElementById('theme');if(sel)sel.value=document.documentElement.dataset.theme||'auto';
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',d?'#0b0a09':'#141210')}
+for(const id of ['sideTheme','tbTheme'])document.getElementById(id)?.addEventListener('click',()=>setTheme(isDark()?'light':'dark'));
+document.getElementById('theme')?.addEventListener('change',e=>setTheme(e.target.value));
+themeMQ.addEventListener?.('change',syncTheme);syncTheme();
 /* map */
 let geoData=null;
 try{if(window.topojson&&window.d3){const w=JSON.parse(document.getElementById('world').textContent);geoData=topojson.feature(w,w.objects.countries).features.filter(f=>+f.id!==10)}}catch(e){geoData=null}
@@ -496,17 +517,31 @@ const isoMap={};for(const r of REGIONS)for(const n of r.iso)isoMap[n]=r.id;
 function drawMap(){
   const svg=$("#worldmap");if(view!=='map')return;
   if(!geoData){$('#fig').innerHTML='<p class="note" style="padding:20px">지도를 그리지 못했습니다. 지역 순위에서 지역을 고르세요.</p>';return}
-  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  const proj=d3.geoNaturalEarth1().fitExtent([[4,4],[W-4,H-4]],{type:'Sphere'});const path=d3.geoPath(proj);
+  const fig=$('#fig'),W=fig.clientWidth;if(!W)return;
+  // crop to where people live (no polar caps, no empty Pacific) so the map fills the card
+  const crop={type:'MultiPoint',coordinates:[]};for(let x=-128;x<=180;x+=4)crop.coordinates.push([x,73],[x,-46]);for(let y=-46;y<=73;y+=4)crop.coordinates.push([-128,y],[180,y]);
+  const proj=d3.geoNaturalEarth1().rotate([-26,0]).fitWidth(W-8,crop);const b=d3.geoPath(proj).bounds(crop);
+  const maxH=innerWidth<=760?innerHeight*.62:560,H0=Math.ceil(b[1][1]-b[0][1])+8;
+  if(H0>maxH)proj.fitExtent([[4,4],[W-4,maxH-4]],crop);else proj.translate([proj.translate()[0]+4-b[0][0],proj.translate()[1]+4-b[0][1]]);
+  const H=Math.min(H0,maxH);if(Math.abs(fig.clientHeight-H)>1)fig.style.height=H+'px';
+  const path=d3.geoPath(proj);
   const byId=Object.fromEntries(regionList().map(r=>[r.id,r]));
   const fill=r=>has(r)?`var(--${lv(r.score)[2]})`:'var(--rule)';
   let s=`<path class="sea" d="${path({type:'Sphere'})}"/>`;
   for(const f of geoData){const rid=isoMap[+f.id];const d=path(f);if(!d)continue;
     s+=rid?`<path class="reg${rid===sel?' on':''}" data-id="${rid}" d="${d}" style="fill:${fill(byId[rid])}"/>`:`<path class="land" d="${d}"/>`}
-  const small=W<900;
-  for(const r of regionList()){const [x,y]=proj(r.at);
-    const label=small?(has(r)?String(r.score):'–'):`${r.name} ${has(r)?r.score:'–'}`;const w=label.length*(small?8:11.5)+14;
-    s+=`<g class="pin${r.id===sel?' on':''}${isAlert(r)?' alert-pin':''}" data-id="${esc(r.id)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" tabindex="0" role="button" aria-label="${esc(r.name)} ${has(r)?r.score+'점':'미평가'}"><rect x="${-w/2}" y="-12" width="${w}" height="24" rx="12" style="fill:${has(r)?`var(--${lv(r.score)[2]})`:'var(--mute)'}"/><text text-anchor="middle" y="4.5">${esc(label)}</text></g>`}
+  const small=W<900,ph=small?22:24;
+  // place pins, then push overlapping ones apart and keep a leader line to the real spot
+  const pins=regionList().map(r=>{const [x,y]=proj(r.at);const label=small?(has(r)?String(r.score):'–'):`${r.name} ${has(r)?r.score:'–'}`;return {r,label,ax:x,ay:y,x,y,w:label.length*(small?8.5:11.5)+16}});
+  for(let it=0;it<120;it++){let moved=false;
+    for(let a=0;a<pins.length;a++)for(let c=a+1;c<pins.length;c++){const p=pins[a],q=pins[c];
+      const ox=(p.w+q.w)/2+3-Math.abs(p.x-q.x),oy=ph+3-Math.abs(p.y-q.y);if(ox<=0||oy<=0)continue;moved=true;
+      if(oy<=ox){const d=(oy/2+.5)*(p.y<=q.y?-1:1);p.y+=d;q.y-=d}else{const d=(ox/2+.5)*(p.x<=q.x?-1:1);p.x+=d;q.x-=d}}
+    for(const p of pins){p.x=Math.max(p.w/2+2,Math.min(W-p.w/2-2,p.x));p.y=Math.max(ph/2+2,Math.min(H-ph/2-2,p.y))}
+    if(!moved)break}
+  for(const p of pins)if(Math.hypot(p.x-p.ax,p.y-p.ay)>4)s+=`<line class="lead" x1="${p.ax.toFixed(1)}" y1="${p.ay.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}"/><circle class="dot" cx="${p.ax.toFixed(1)}" cy="${p.ay.toFixed(1)}" r="3"/>`;
+  for(const {r,label,x,y,w} of pins){
+    s+=`<g class="pin${r.id===sel?' on':''}${isAlert(r)?' alert-pin':''}" data-id="${esc(r.id)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" tabindex="0" role="button" aria-label="${esc(r.name)} ${has(r)?r.score+'점':'미평가'}"><rect x="${-w/2}" y="${-ph/2}" width="${w}" height="${ph}" rx="${ph/2}" style="fill:${has(r)?`var(--${lv(r.score)[2]})`:'var(--mute)'}"/><text text-anchor="middle" y="${small?4:4.5}">${esc(label)}</text></g>`}
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
   $('#legend').innerHTML=LV.slice().reverse().map(l=>`<span><i class="${l[2]}"></i>${l[1]}</span>`).join('')+'<span><i class="l0"></i>미평가</span>';
 }
@@ -519,19 +554,19 @@ function route(){
   if(h.startsWith('r-')&&REGIONS.some(r=>r.id===h.slice(2))){sel=h.slice(2);sheet=true}
   else view=h==='method'?'settings':VIEWS.includes(h)?h:(view||'map');
   if(!sel)sel=(scored()[0]||REGIONS[0]).id;
-  document.body.classList.toggle('sheet',sheet&&narrow());
+  document.body.classList.toggle('sheeton',sheet&&narrow());
   for(const v of VIEWS)$('#v-'+v).classList.toggle('hide',v!==view);
   for(const a of $$('[data-v]'))a.setAttribute('aria-current',a.dataset.v===view?'page':'false');
   $('#tbTitle').textContent=TITLES[view];
-  $('#detail').classList.toggle('hide',!['map','list'].includes(view)&&!document.body.classList.contains('sheet'));
-  if(document.body.classList.contains('sheet'))$('#detail').scrollTop=0;
+  $('#detail').classList.toggle('hide',!['map','list'].includes(view)&&!document.body.classList.contains('sheeton'));
+  if(document.body.classList.contains('sheeton'))$('#detail').scrollTop=0;
   else if(prevView!==view){scrollTo(0,0);$('#main').scrollTop=0}
   renderAll();
 }
 function renderAll(){renderStatus();renderMapHead();renderLedger();renderDossier();renderReports();renderProg();drawMap();renderRef()}
 function openRegion(id){location.hash='r-'+id}
 $('#back').addEventListener('click',()=>{location.hash=view});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sheet'))location.hash=view});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sheeton'))location.hash=view});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t&&(t.closest('#fig')||t.closest('#ledger')||t.closest('#tops')||t.closest('#brief')||t.closest('#alerts')||t.closest('#kw'))){openRegion(t.dataset.id)}
   if(e.target.closest('#sideRun'))VIEWER?loadRemote(true):runAll()});
 $('#fig').addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openRegion(t.dataset.id)}});
@@ -541,7 +576,7 @@ $('#fig').addEventListener('mousemove',e=>{const t=e.target.closest('[data-id]')
   tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';tip.classList.remove('hide')});
 $('#fig').addEventListener('mouseleave',()=>$('#tip').classList.add('hide'));
 $('#tbRun').addEventListener('click',()=>VIEWER?loadRemote(true):runAll());
-addEventListener('resize',()=>{const s=location.hash.startsWith('#r-');document.body.classList.toggle('sheet',s&&narrow())});
+addEventListener('resize',()=>{const s=location.hash.startsWith('#r-');document.body.classList.toggle('sheeton',s&&narrow())});
 
 /* ---- collection ---- */
 async function fetchPapers(r){
@@ -639,13 +674,14 @@ ${blocks}
 - 해외: ${foreign}
 - 국내: ${korean||'(없음)'}
 - 목록에 없는 매체, 블로그, SNS, 출처 불명 사이트, 국영 선전 매체는 쓰지 마세요. 한 곳에서만 나온 주장은 "~라고 보도(단독 보도)"로 쓰세요.
-- 기사 후보 목록이 있는 지역은 news를 그 목록에서만 고르고, 고른 기사의 번호를 "i"에 넣으세요(title·url은 비워도 됩니다). 목록에 없는 기사는 넣지 마세요. 평가 근거는 Google 검색으로 더 찾아도 됩니다.
+- korea_note는 '~영향을 미친다', '~할 수 있다' 같은 서술형으로 끝내지 말고, 영향의 방향(부정적/긍정적/제한적)을 밝힌 명사형('…으로 작용', '…요인', '…우려')으로 끝맺으세요.
+- 기사 후보 목록이 있는 지역은 news를 그 목록에서만 고르고, 고른 기사의 번호를 "i"에, 제목의 자연스러운 한국어 번역을 "ko"에 넣으세요(title·url은 비워도 됩니다). 목록에 없는 기사는 넣지 마세요. 평가 근거는 Google 검색으로 더 찾아도 됩니다.
 - 점수 일관성: 직전 요소 점수에서 출발하세요. 직전 평가 이후 새로 확인된 사실이 있을 때만 해당 요소를 바꾸고, 그 사실(날짜 포함)을 change_reason에 한 문장으로 쓰세요. 새로운 사실이 없으면 직전 점수를 그대로 쓰고 change_reason은 빈 문자열로 두세요.
 
 점수 요소(각 0~20 정수): conflict=무력충돌 강도, escalation=확전 위험, diplomacy=외교 교착(진전이 있으면 낮게), powers=강대국 개입, korea=한국에 미치는 영향.
 ${keywords().length?`사용자 관심 키워드: ${keywords().join(', ')} — 해당 지역과 관련 있으면 관련 뉴스를 꼭 찾아 news에 넣으세요.\n`:''}검색으로 확인한 사실만 쓰고, 날짜와 수치는 출처 그대로 쓰세요. 문장은 한국어(기사 제목은 원문 그대로).
 다른 말 없이 JSON 하나만 출력하세요. 키는 위 지역 id(${ids.join(', ')})입니다:
-{"regions":{"<지역id>":{"headline":"한 줄 요약","change_reason":"","summary":"4~6문장","factors":{"conflict":0,"escalation":0,"diplomacy":0,"powers":0,"korea":0},"drivers":["3~5개"],"watch":["2~4개"],"news":[{"i":"기사 후보 번호(있을 때)","title":"기사 원제목","source":"매체 이름","domain":"매체 도메인","date":"YYYY-MM-DD","url":"기사 주소(확실할 때만)"}],"papers":[관련 있는 논문 후보 번호 최대 3개],"korea_note":"이 지역 정세가 한국(안보·경제·교민)에 주는 영향 한 문장","confidence":"높음|보통|낮음"}}}`;
+{"regions":{"<지역id>":{"headline":"한 줄 요약","change_reason":"","summary":"4~6문장","factors":{"conflict":0,"escalation":0,"diplomacy":0,"powers":0,"korea":0},"drivers":["3~5개"],"watch":["2~4개"],"news":[{"i":"기사 후보 번호(있을 때)","title":"기사 원제목","ko":"기사 제목 한국어 번역","source":"매체 이름","domain":"매체 도메인","date":"YYYY-MM-DD","url":"기사 주소(확실할 때만)"}],"papers":[관련 있는 논문 후보 번호 최대 3개],"korea_note":"한국(안보·경제·교민)에 대한 영향 한 문장, 개조식 명사형 종결(예: '…로 한국 안보에 부정적 요인으로 작용', '…로 대중 수출에 긍정적 영향으로 작용')","confidence":"높음|보통|낮음"}}}`;
 }
 function reportPrompt(ids){
   const today=kstDate(Date.now());
@@ -677,7 +713,7 @@ function applyRegion(id,o,chunks,papers,model){
   let dropped=0;const news=[];const chunkSet=chunkDoms(chunks);
   const feed=window.__iaFeeds?.[id]||[],usedF=new Set();
   if(feed.length)for(const n of (Array.isArray(o.news)?o.news:[])){const a=feed[Number(n?.i)];if(!a||usedF.has(a.url))continue;usedF.add(a.url);
-    const t=trusted(a.domain)||trustedByName(a.source);if(!t)continue;news.push({title:a.title,source:t.n,date:a.date,url:a.url,verified:true,d:t.d})}
+    const t=trusted(a.domain)||trustedByName(a.source);if(!t)continue;news.push({title:a.title,ko:String(n.ko||'').slice(0,200),source:t.n,date:a.date,url:a.url,verified:true,d:t.d})}
   // top up with the newest RSS items for the region when the model picked too few
   for(const a of feed){if(news.length>=3)break;if(usedF.has(a.url))continue;const t=trusted(a.domain)||trustedByName(a.source);if(!t)continue;usedF.add(a.url);news.push({title:a.title,source:t.n,date:a.date,url:a.url,verified:true,d:t.d})}
   for(const n of (Array.isArray(o.news)?o.news:[]).filter(n=>!(feed.length&&feed[Number(n?.i)]))){
@@ -685,7 +721,7 @@ function applyRegion(id,o,chunks,papers,model){
     const t=trusted(host)||trusted(n?.domain)||trustedByName(n?.source);
     if(!t){dropped++;continue}
     const ok=chunkSet.has(t.d);
-    news.push({title:String(n.title||''),source:t.n,date:String(n.date||''),url:ok&&host&&trusted(host)?n.url:'',verified:ok,d:t.d});
+    news.push({title:String(n.title||''),ko:String(n.ko||'').slice(0,200),source:t.n,date:String(n.date||''),url:ok&&host&&trusted(host)?n.url:'',verified:ok,d:t.d});
   }
   news.sort((a,b)=>(b.verified-a.verified));news.splice(6);
   const doms=new Set(news.map(n=>n.d)),seen=new Set(),links=[];
