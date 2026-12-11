@@ -51,6 +51,7 @@ h2{font-size:22px;line-height:1.25;margin:0 0 6px}h3{font-size:15px;margin:22px 
 .off td{vertical-align:top;text-align:left}.off td.c{text-align:center}.off .ph{width:84px;height:104px;object-fit:cover;border:1px solid #ccc;display:block;margin:0 auto}.off .noph{width:84px;height:104px;border:1px dashed #bbb;display:grid;place-items:center;color:#999;font-size:11px;margin:0 auto}.off .pos{font-weight:800;display:block;margin-bottom:2px}.off ul{margin:0;padding-left:14px}.off small{color:#666}.off .phc{font-size:9.5px;color:#888;display:block;margin-top:2px}
 .support{padding:16px 18px;margin-top:18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.support p{margin:0}.support .btn{text-decoration:none;display:inline-flex;align-items:center}#supportSet .btn{text-decoration:none;display:inline-flex;align-items:center}
 #refSaved{flex-wrap:wrap;overflow:visible;gap:6px}#refSaved .fchip{min-height:36px;padding:4px 12px}#refSaved p{flex-basis:100%}
+.finfo summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer}.finfo summary::-webkit-details-marker{display:none}.finfo summary h3{margin:22px 0 8px}.ibtn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);color:var(--mute);font:700 12px/1 Georgia,serif;margin-top:14px}.finfo[open] .ibtn{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fbox{background:var(--hover);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14px}.fbox ul{margin:6px 0;padding-left:18px}.fbox p{margin:4px 0}
 .wb{padding:16px 18px;margin-bottom:12px}.wbh{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:0;cursor:pointer;font-weight:800;font-size:18px;text-align:left}.wbh .num{font-size:24px}
 .wbl{font-weight:700;margin:6px 0 4px}.wb p{margin:6px 0}.atkbox{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--hover)}.atkbox b{font-size:14px;color:var(--brick)}
 .atk{margin:4px 0 0;padding-left:18px;font-size:14.5px}.atk li{margin:3px 0}
@@ -251,7 +252,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
   <p class="note">평가 결과와 추세 기록은 이 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우기 전이나 다른 기기로 옮길 때 파일로 내보내 두세요. API 키는 파일에 넣지 않습니다.</p>
   <p><button class="btn" id="exportBtn" type="button">내보내기</button> <button class="btn" id="importBtn" type="button">가져오기</button><input type="file" id="importFile" accept=".json,application/json" hidden> <span class="note" id="bakMsg"></span></p>
   </div>
-  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v07</p>
+  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v08</p>
   <div class="adm"><p>매일 한국 시간 <b>06:00</b>과 <b>15:00</b>이 지나면, 앱이 열려 있거나 다음에 열 때 자동으로 업데이트합니다. 앱이 닫혀 있는 동안에는 돌지 않습니다.</p></div><p class="vw">운영자가 매일 한국 시간 <b>06:00</b>과 <b>15:00</b>에 서버에서 업데이트합니다. 앱을 열면 최신 결과를 자동으로 받고, 열어 둔 동안에는 15분마다 확인합니다.</p>
   <div class="adm"><h3>무료 한도</h3><p>무료 등급은 모델마다 하루 20회, 분당 5~10회로 제한됩니다. 그래서 지역을 4묶음으로 나눠 한 번에 평가하고(4회), 싱크탱크 보고서는 다른 모델로 2회 찾습니다. 분당 한도에 걸리면 앱이 기다렸다가 다시 시도하고, 하루 한도를 다 쓰면 멈춘 뒤 초기화 시각을 알려 줍니다. 다음 업데이트는 오래된 지역부터 채웁니다.</p></div>
   <h3>뉴스</h3><p>Google Gemini가 Google 검색으로 최근 72시간 보도를 찾습니다. <b>신뢰 언론사 목록</b>(설정에서 수정 가능)에 있는 매체의 기사만 남기고, 나머지는 화면에 보이지 않게 걸러냅니다. 신뢰 매체 기사를 하나도 찾지 못한 지역은 평가 신뢰도를 '낮음'으로 표시합니다.</p>
@@ -482,7 +483,7 @@ function renderDossier(){
   ${links?`<div class="links" style="margin-top:8px">${links}</div>`:''}
   ${r.drivers?.length?`<h3>핵심 동향</h3><ul class="pl">${li(r.drivers,x=>`<li>${esc(x)}</li>`)}</ul>`:''}
   ${r.watch?.length?`<h3>앞으로 볼 것</h3><ul class="pl">${li(r.watch,x=>`<li>${esc(x)}</li>`)}</ul>`:''}
-  <h3>점수 구성</h3>${FN.map(([k,n])=>`<div class="f"><span>${n}</span><span class="bar"><i style="width:${(+fx[k]||0)*5}%"></i></span><span class="num">${esc(fx[k]??'-')}/20</span></div>`).join('')}
+  <details class="finfo"><summary><h3>점수 구성</h3><span class="ibtn" aria-label="점수 기준 보기">i</span></summary><div class="fbox"><p>요소마다 0~20점, 합계 100점입니다. 80점 이상 위기 · 60 심각 · 40 경계 · 20 주의 · 그 아래 안정.</p><ul>${FN.map(([k,n,d])=>`<li><b>${n}</b> — ${d}</li>`).join('')}</ul><p class="note">새로 확인된 사실이 없으면 직전 점수를 유지하고, 한 번에 요소당 최대 2점(근거가 있으면 6점)까지만 바뀝니다.</p></div></details>${FN.map(([k,n])=>`<div class="f"><span>${n}</span><span class="bar"><i style="width:${(+fx[k]||0)*5}%"></i></span><span class="num">${esc(fx[k]??'-')}/20</span></div>`).join('')}
   ${r.change_reason?`<p class="note">점수 변화 이유: ${esc(r.change_reason)}</p>`:r.damped?'<p class="note">새로 확인된 사실이 없어 점수 변화를 작게 제한했습니다.</p>':''}
   <h3>추세</h3>${spark(r.history)}
   <h3>싱크탱크 보고서</h3>${(st.data.reports[r.id]||[]).length?`<div class="card" style="background:transparent">${(st.data.reports[r.id]||[]).slice(0,4).map(x=>repItem({...x,rname:''})).join('')}</div>`:'<p class="note">이번 회차에 찾은 보고서가 없습니다.</p>'}
