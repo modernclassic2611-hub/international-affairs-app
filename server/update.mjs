@@ -15,7 +15,21 @@ const page=await browser.newPage();
 page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('[page]',m.text().slice(0,300))});
 await page.goto(pathToFileURL(path.join(here,'admin.html')).href);
 await page.evaluate(({key,cfg,prev})=>{const ia=window.__ia;Object.assign(ia.st.settings,{key,auto:false,notify:false},cfg.settings||{});Object.assign(ia.st.data,prev,{usage:undefined,lastError:null})},{key,cfg,prev});
+// Real article candidates from Google News RSS (trusted outlets only), so every news link in the app is a real article.
+const dec=t=>t.replace(/<!\[CDATA\[|\]\]>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").trim();
+function parseRss(xml){
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(m=>{const g=re=>(m[1].match(re)||[])[1]||'';
+    const src=m[1].match(/<source url="([^"]*)">([\s\S]*?)<\/source>/)||[];const source=dec(src[2]||'');
+    let title=dec(g(/<title>([\s\S]*?)<\/title>/));if(source&&title.endsWith(' - '+source))title=title.slice(0,-(source.length+3));
+    const d=new Date(dec(g(/<pubDate>([\s\S]*?)<\/pubDate>/)));let domain='';try{domain=new URL(src[1]).hostname.replace(/^www\./,'')}catch(e){}
+    return {title,url:dec(g(/<link>([\s\S]*?)<\/link>/)),source,domain,date:isNaN(d)?'':d.toISOString().slice(0,10)}}).filter(a=>a.title&&a.url&&a.domain);
+}
 let ok;
+if(!country){
+  const regs=await page.evaluate(()=>window.__ia.REGIONS.map(r=>({id:r.id,url:window.__ia.gnews(r)})));const feeds={};
+  for(const r of regs){try{const res=await fetch(r.url,{headers:{'user-agent':'Mozilla/5.0 (ia-updater)'}});feeds[r.id]=res.ok?parseRss(await res.text()).slice(0,15):[]}catch(e){feeds[r.id]=[]}console.log('rss',r.id,feeds[r.id].length)}
+  await page.evaluate(f=>{window.__iaFeeds=f},feeds);
+}
 if(country){
   ok=await page.evaluate(async c=>{const ia=window.__ia,co=ia.findCountry(c);if(!co)return 'unknown country: '+c;const before=ia.st.data.countries?.[co.c]?.createdAt;await ia.buildRef(co);const r=ia.st.data.countries?.[co.c];return r&&r.createdAt!==before?true:document.querySelector('#refMsg').textContent},country);
 }else{
