@@ -38,5 +38,57 @@ if(country){
 const data=await page.evaluate(()=>{const {usage,_got,...d}=window.__ia.st.data;return d});
 await browser.close();
 if(ok!==true){console.error('update failed:',ok);process.exit(1)}
+if(!country){try{await enrichNews(data)}catch(e){console.log('news enrich skipped:',e.message)}}
 fs.writeFileSync(dataPath,JSON.stringify(data));
 console.log('wrote',dataPath,country?'country '+country:'regions '+Object.keys(data.regions||{}).length,'at',data.lastRunAt);
+
+// ---- news: real article address, Korean title and a short Korean summary written only from the article text ----
+const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function decodeGN(u){
+  const m=u.match(/news\.google\.com\/(?:rss\/)?(?:articles|read)\/([^?#/]+)/);if(!m)return u;const id=m[1];
+  try{const b=Buffer.from(id.replace(/-/g,'+').replace(/_/g,'/'),'base64').toString('latin1');const h=b.match(/https?:\/\/[\x21-\x7e]+/);if(h&&!b.includes('AU_yqL'))return h[0]}catch(e){}
+  const pg=await fetch('https://news.google.com/rss/articles/'+id,{headers:{'user-agent':UA}});if(!pg.ok)throw new Error('gn page '+pg.status);const html=await pg.text();
+  const sg=(html.match(/data-n-a-sg="([^"]+)"/)||[])[1],ts=(html.match(/data-n-a-ts="([^"]+)"/)||[])[1];if(!sg||!ts)throw new Error('gn params');
+  const req=['Fbv4je',`["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],"X","X",1,[1,1,1],1,1,null,0,0,null,0],"${id}",${ts},"${sg}"]`];
+  const r=await fetch('https://news.google.com/_/DotsSplashUi/data/batchexecute',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded;charset=UTF-8','user-agent':UA},body:'f.req='+encodeURIComponent(JSON.stringify([[req]]))});
+  const t=await r.text();const part=JSON.parse(t.split('\n\n')[1]);const url=JSON.parse(part[0][2])[1];if(!/^https?:\/\//.test(url))throw new Error('gn decode');return url;
+}
+const ent=t=>t.replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCharCode(parseInt(n,16))).replace(/&[a-z]+;/g,' ');
+async function articleText(u){
+  const ac=new AbortController();const to=setTimeout(()=>ac.abort(),15000);
+  try{const r=await fetch(u,{headers:{'user-agent':UA,'accept-language':'en-US,en;q=0.9,ko;q=0.8'},redirect:'follow',signal:ac.signal});if(!r.ok)return '';
+    let h=(await r.text()).replace(/<(script|style|noscript|svg|nav|footer|header|aside|form)[\s\S]*?<\/\1>/gi,' ');
+    const ps=[...h.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>ent(m[1].replace(/<[^>]+>/g,'')).replace(/\s+/g,' ').trim()).filter(x=>x.length>60);
+    return ps.join('\n').slice(0,4000)}catch(e){return ''}finally{clearTimeout(to)}
+}
+async function gem(prompt){
+  for(let a=0;a<3;a++){
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':key},
+      body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.2,thinkingConfig:{thinkingBudget:0}}})});
+    const j=await r.json().catch(()=>({}));if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');return JSON.parse(t)}
+    if(r.status===429||r.status>=500){await sleep(20000);continue}throw new Error('gemini '+r.status+' '+(j.error?.message||'').slice(0,200))}
+  throw new Error('gemini busy');
+}
+async function enrichNews(data){
+  const items=[];for(const [rid,r] of Object.entries(data.regions||{}))for(const n of r.news||[])if(!n.en)items.push(n);
+  let dec=0,body=0;
+  for(const n of items){
+    if(/news\.google\.com/.test(n.url||'')){try{n.url=await decodeGN(n.url);dec++}catch(e){console.log('decode fail',e.message)}await sleep(400)}
+    n._text=/news\.google\.com/.test(n.url||'')||!n.url?'':await articleText(n.url);if(n._text.length>300)body++;
+  }
+  console.log('news',items.length,'decoded',dec,'with text',body);
+  for(let i=0;i<items.length;i+=12){const batch=items.slice(i,i+12);
+    const prompt=`다음 뉴스 기사들 각각에 대해 한국어 제목과 한국어 요약을 만드세요.
+규칙:
+- ko: 원제목의 자연스러운 한국어 번역(이미 한국어면 그대로).
+- sum: 아래 '본문'에 적힌 내용만으로 2~3문장 한국어 요약. 본문에 없는 내용은 절대 추가하지 마세요. 수치·날짜·주체는 본문 그대로. 본문이 없거나 기사 내용이 아니면(로그인·구독 안내 등) sum은 빈 문자열.
+- 문체: '~했다', '~밝혔다' 같은 기사체.
+JSON으로만 답하세요: {"items":[{"n":번호,"ko":"","sum":""}]}
+
+${batch.map((n,k)=>`### ${k}\n제목: ${n.title}\n매체: ${n.source} (${n.date||''})\n본문: ${n._text||'(없음)'}`).join('\n\n')}`;
+    try{const o=await gem(prompt);for(const x of o.items||[]){const n=batch[+x.n];if(!n)continue;if(x.ko)n.ko=String(x.ko).slice(0,200);n.sum=n._text.length>300?String(x.sum||'').slice(0,500):''}}
+    catch(e){console.log('summary batch failed:',e.message)}
+  }
+  for(const n of items){delete n._text;n.en=1}
+}

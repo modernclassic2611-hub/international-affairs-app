@@ -11,7 +11,7 @@
 :root{color-scheme:light;--sideink:#ece8e2;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--bg:#e7e4df;--panel:#fff;--side:#141210;--ink:#141210;--mute:#5f5a53;--rule:#d6d1ca;--brick:#c8371e;--hover:#f3f1ee;--l1:#8faa9b;--l2:#d9b45a;--l3:#e08a3c;--l4:#c8371e;--l5:#7a1408;--x1:#e9e6e1;--x2:#fff;--x3:#fff;--x4:#f6f4f1;--x5:#ffe08a;--x6:#ece9e4;--x7:#2f6b45}
 :root[data-theme=dark]{color-scheme:dark;--bg:#121110;--panel:#1f1c1a;--side:#0b0a09;--ink:#ece8e2;--mute:#a39d94;--rule:#34302c;--brick:#ff6a4d;--hover:#292522;--l1:#5f7a6c;--l2:#b8923c;--l3:#d27a2e;--l4:#e0533a;--l5:#a8200d;--x1:#2b2724;--x2:#121110;--x3:#121110;--x4:#1a1816;--x5:#6b5300;--x6:#2e2a26;--x7:#7fc79a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121110;--panel:#1f1c1a;--side:#0b0a09;--ink:#ece8e2;--mute:#a39d94;--rule:#34302c;--brick:#ff6a4d;--hover:#292522;--l1:#5f7a6c;--l2:#b8923c;--l3:#d27a2e;--l4:#e0533a;--l5:#a8200d;--x1:#2b2724;--x2:#121110;--x3:#121110;--x4:#1a1816;--x5:#6b5300;--x6:#2e2a26;--x7:#7fc79a}}
-.orig{font-size:13px;color:var(--mute);margin-top:2px}
+.orig{font-size:13px;color:var(--mute);margin-top:2px}.nsum{margin:6px 0 4px;font-size:14.5px;line-height:1.6}
 .themebtn{display:flex;align-items:center;gap:10px;margin:8px 0 0;width:100%;min-height:40px;padding:6px 12px;border-radius:10px;border:0;background:rgba(255,255,255,.07);color:inherit;font-weight:600;cursor:pointer}.themebtn svg{width:20px;height:20px}
 
 *{box-sizing:border-box;min-width:0}
@@ -47,6 +47,9 @@ h2{font-size:22px;line-height:1.25;margin:0 0 6px}h3{font-size:15px;margin:22px 
 .card{background:var(--panel);border-radius:14px}
 /* map */
 .mapcard{padding:8px 8px 4px;margin-bottom:18px}
+.wb{padding:16px 18px;margin-bottom:12px}.wbh{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:0;cursor:pointer;font-weight:800;font-size:18px;text-align:left}.wbh .num{font-size:24px}
+.wbl{font-weight:700;margin:6px 0 4px}.wb p{margin:6px 0}.atkbox{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--hover)}.atkbox b{font-size:14px;color:var(--brick)}
+.atk{margin:4px 0 0;padding-left:18px;font-size:14.5px}.atk li{margin:3px 0}
 .fig{position:relative;height:clamp(200px,42vw,500px)}.fig .lead{stroke:var(--ink);stroke-width:1.2;opacity:.55}.fig .dot{fill:var(--ink)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig .land{fill:var(--x1);stroke:var(--x2);stroke-width:.5}
 .fig .reg{cursor:pointer;stroke:var(--x3);stroke-width:.6}.fig .reg.on{stroke:var(--ink);stroke-width:1.6}
@@ -168,7 +171,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="g-sw" cx="16" cy="16" r="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e0a93a" stop-opacity="0"/><stop offset="1" stop-color="#e0a93a" stop-opacity=".7"/></radialGradient></defs><path d="M16 16V2.5A13.5 13.5 0 0 1 27.7 9.2Z" fill="#e0a93a" fill-opacity=".6"/><g fill="none" stroke="#efe6d6" stroke-width="1.7"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="5.8" ry="13"/><path d="M3 16h26"/><path d="M5 10.2c6.6 1.6 15.4 1.6 22 0M5 21.8c6.6-1.6 15.4-1.6 22 0" stroke-opacity=".55"/></g><path d="M16 16 27.4 9.4" stroke="#e0a93a" stroke-width="1.8" stroke-linecap="round"/><circle cx="22.8" cy="12.2" r="4.6" fill="none" stroke="#e5482a" stroke-opacity=".5" stroke-width="1"/><circle cx="22.8" cy="12.2" r="2.9" fill="#e5482a"/><circle cx="22.8" cy="12.2" r="1.1" fill="#fff"/></svg>국제정세</div>
  <nav class="nav" id="sidenav">
   <a href="#map" data-v="map"><svg><use href="#i-map"/></svg>국제정세</a>
-  <a href="#list" data-v="list"><svg><use href="#i-list"/></svg>지역 순위</a>
+  <a href="#list" data-v="list"><svg><use href="#i-list"/></svg>지도·순위</a>
   <a href="#reports" data-v="reports"><svg><use href="#i-doc"/></svg>싱크탱크 보고서</a>
   <a href="#countries" data-v="countries"><svg><use href="#i-book"/></svg>국가참고자료</a>
   <a href="#settings" data-v="settings"><svg><use href="#i-gear"/></svg>설정</a>
@@ -180,13 +183,14 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
  <header class="topbar"><div><div class="ttl" id="tbTitle">국제정세</div><div class="st" id="tbStatus"></div></div><div style="display:flex;gap:8px"><button class="icon" id="tbTheme" aria-label="화면 모드 바꾸기"><svg><use href="#i-moon"/></svg></button><button class="icon" id="tbRun" aria-label="지금 업데이트"><svg><use href="#i-ref"/></svg></button></div></header>
  <div class="prog card hide" id="prog" aria-live="polite" style="margin:16px clamp(14px,3vw,36px) 0"></div>
  <section class="view" id="v-map">
-  <h1 id="hl">국제정세</h1><p class="sub" id="hlsub">지역을 누르면 정세 평가가 열립니다.</p>
+  <h1 id="hl">오늘의 국제정세 브리핑</h1><p class="sub" id="hlsub"></p>
   <div id="alerts"></div><div id="brief"></div>
-  <figure class="card mapcard" style="margin:0 0 18px"><div class="fig" id="fig"><svg id="worldmap" role="img" aria-label="지역별 긴장도 세계지도"></svg><div class="tip hide" id="tip"></div></div><div class="legend" id="legend"></div></figure>
-  <h3>긴장도 상위 지역</h3><div class="tops" id="tops"></div>
+  <div id="wbrief"></div>
   <h3>관심 키워드</h3><div class="card kw" id="kw"></div>
  </section>
- <section class="view hide" id="v-list"><h1>지역 순위</h1><div class="card ledger" id="ledger"></div></section>
+ <section class="view hide" id="v-list"><h1>지도·순위</h1><p class="sub">지역을 누르면 정세 평가가 열립니다.</p>
+ <figure class="card mapcard" style="margin:0 0 18px"><div class="fig" id="fig"><svg id="worldmap" role="img" aria-label="지역별 긴장도 세계지도"></svg><div class="tip hide" id="tip"></div></div><div class="legend" id="legend"></div></figure>
+  <div class="card ledger" id="ledger"></div></section>
  <section class="view hide" id="v-reports"><h1>싱크탱크 보고서</h1>
   <div class="filters" id="repFilter" role="group" aria-label="지역 거르기"></div><div class="card" id="repList"></div></section>
  <section class="view hide" id="v-countries"><h1>국가참고자료</h1><p class="sub">국가를 고르면 공개 자료를 검색해 4쪽 양식(개황 · 국방현황 · 국방협력 · 방산협력)으로 정리합니다. 모든 내용에 근거 번호가 붙고, 검색으로 확인되지 않은 항목은 비워 둡니다.</p>
@@ -240,7 +244,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
   <p class="note">평가 결과와 추세 기록은 이 브라우저 안에만 저장됩니다. 브라우저 데이터를 지우기 전이나 다른 기기로 옮길 때 파일로 내보내 두세요. API 키는 파일에 넣지 않습니다.</p>
   <p><button class="btn" id="exportBtn" type="button">내보내기</button> <button class="btn" id="importBtn" type="button">가져오기</button><input type="file" id="importFile" accept=".json,application/json" hidden> <span class="note" id="bakMsg"></span></p>
   </div>
-  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v13</p>
+  <h2 id="about" style="margin-top:34px">앱 설명</h2><p class="note">버전 v01</p>
   <div class="adm"><p>매일 한국 시간 <b>06:00</b>과 <b>15:00</b>이 지나면, 앱이 열려 있거나 다음에 열 때 자동으로 업데이트합니다. 앱이 닫혀 있는 동안에는 돌지 않습니다.</p></div><p class="vw">운영자가 매일 한국 시간 <b>06:00</b>과 <b>15:00</b>에 서버에서 업데이트합니다. 앱을 열면 최신 결과를 자동으로 받고, 열어 둔 동안에는 15분마다 확인합니다.</p>
   <div class="adm"><h3>무료 한도</h3><p>무료 등급은 모델마다 하루 20회, 분당 5~10회로 제한됩니다. 그래서 지역을 4묶음으로 나눠 한 번에 평가하고(4회), 싱크탱크 보고서는 다른 모델로 2회 찾습니다. 분당 한도에 걸리면 앱이 기다렸다가 다시 시도하고, 하루 한도를 다 쓰면 멈춘 뒤 초기화 시각을 알려 줍니다. 다음 업데이트는 오래된 지역부터 채웁니다.</p></div>
   <h3>뉴스</h3><p>Google Gemini가 Google 검색으로 최근 72시간 보도를 찾습니다. <b>신뢰 언론사 목록</b>(설정에서 수정 가능)에 있는 매체의 기사만 남기고, 나머지는 화면에 보이지 않게 걸러냅니다. 신뢰 매체 기사를 하나도 찾지 못한 지역은 평가 신뢰도를 '낮음'으로 표시합니다.</p>
@@ -256,7 +260,7 @@ table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;border-top:1px
 </div>
 <nav class="tabbar" id="tabbar" aria-label="탭">
  <a href="#map" data-v="map"><svg><use href="#i-map"/></svg>국제정세</a>
- <a href="#list" data-v="list"><svg><use href="#i-list"/></svg>순위</a>
+ <a href="#list" data-v="list"><svg><use href="#i-list"/></svg>지도·순위</a>
  <a href="#reports" data-v="reports"><svg><use href="#i-doc"/></svg>보고서</a>
  <a href="#countries" data-v="countries"><svg><use href="#i-book"/></svg>참고자료</a>
  <a href="#settings" data-v="settings"><svg><use href="#i-gear"/></svg>설정</a>
@@ -384,7 +388,7 @@ function trustedByName(name){const n=String(name||'').toLowerCase().replace(/[\s
 
 /* ---- render ---- */
 const VIEWS=['map','list','reports','countries','settings'];
-const TITLES={map:'국제정세',list:'지역 순위',reports:'싱크탱크 보고서',countries:'국가참고자료',method:'평가 방법',settings:'설정'};
+const TITLES={map:'국제정세',list:"지도·순위",reports:'싱크탱크 보고서',countries:'국가참고자료',method:'평가 방법',settings:'설정'};
 function statusHTML(short){
   const d=st.data,p=[];
   p.push(d.lastRunAt?`마지막 업데이트 ${kst(d.lastRunAt)}`:'아직 업데이트 전');
@@ -442,11 +446,9 @@ function notifyAlerts(ids){
 }
 function renderMapHead(){
   renderAlerts();renderBrief();renderKw();
-  const top=scored()[0];
-  $('#hl').textContent=top?`가장 긴장이 높은 곳은 ${top.name} (${top.score}점)`:'국제정세';
-  $('#hlsub').textContent=top?`${top.headline||''}`:VIEWER?'최신 결과를 받는 중입니다.':(st.settings.key?'업데이트 버튼을 누르면 수집과 평가를 시작합니다.':'설정에서 Gemini API 키를 넣으면 시작할 수 있습니다.');
-  const t=scored().slice(0,3);
-  $('#tops').innerHTML=t.length?t.map(r=>{const l=lv(r.score);return `<button class="card top" data-id="${esc(r.id)}"><span class="t1"><span>${esc(r.name)} <span class="chip ${l[2]}">${l[1]}</span></span><span class="num">${esc(r.score)}</span></span><span class="t2">${esc(r.headline)}</span></button>`}).join(''):'<p class="note">아직 평가된 지역이 없습니다.</p>';
+  const rs=scored();
+  $('#hlsub').textContent=rs.length?(st.data.lastRunAt?kst(st.data.lastRunAt)+' 기준 · 긴장도 높은 순':''):VIEWER?'최신 결과를 받는 중입니다.':(st.settings.key?'업데이트 버튼을 누르면 수집과 평가를 시작합니다.':'설정에서 Gemini API 키를 넣으면 시작할 수 있습니다.');
+  $('#wbrief').innerHTML=rs.length?rs.map(r=>{const l=lv(r.score);return `<article class="card wb"><button class="wbh" data-id="${esc(r.id)}"><span>${esc(r.name)} <span class="chip ${l[2]}">${l[1]}</span></span><span class="num">${esc(r.score)}</span></button><p class="wbl">${esc(r.headline)}</p><p>${esc(r.brief||r.summary)}</p>${r.attacks?.length?`<div class="atkbox"><b>공격·피해 현황</b><ul class="atk">${r.attacks.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`:''}</article>`}).join(''):'<p class="note">아직 평가된 지역이 없습니다.</p>';
 }
 function renderLedger(){
   const rs=regionList().sort((a,b)=>(b.score??-1)-(a.score??-1));
@@ -464,11 +466,11 @@ function renderDossier(){
   const r=regionList().find(x=>x.id===sel)||scored()[0]||regionList()[0];
   if(!has(r)){$('#dossier').innerHTML=`<h2>${esc(r.name)}</h2><p class="note">${esc(r.scope)}</p><p>아직 평가 전입니다. ${VIEWER?'다음 업데이트를 기다려 주세요.':st.settings.key?'"지금 업데이트"를 누르면 수집과 평가를 시작합니다.':'<a href="#settings">설정</a>에서 Gemini API 키를 넣은 뒤 "지금 업데이트"를 누르세요.'}</p>`;return}
   const l=lv(r.score),fx=r.factors||{};
-  const news=li(r.news,x=>{const u=safeUrl(x.url),q=titleSearch(x.title);return `<li><a href="${esc(u||q)}" target="_blank" rel="noopener">${esc(x.ko||x.title)}</a>${x.ko?`<div class="orig">${esc(x.title)}</div>`:''}<small><span class="badge">${esc(x.source)}</span>${x.date?esc(x.date):''}${x.verified===false?'<span title="이 매체가 이번 검색 결과에 없어 기사 주소를 확인하지 못했습니다. 제목으로 검색합니다.">· 주소 미확인, 제목 검색</span>':x.verified?'<span>· 검색 확인</span>':''}</small></li>`})||'<li class="note">신뢰 언론사 목록에 있는 매체의 기사를 찾지 못했습니다.</li>';
+  const news=li(r.news,x=>{const u=safeUrl(x.url),q=titleSearch(x.title);const tu=u?trUrl(u):'';return `<li><a href="${esc(tu||q)}" target="_blank" rel="noopener">${esc(x.ko||x.title)}</a>${x.ko&&x.ko!==x.title?`<div class="orig">${esc(x.title)}</div>`:''}${x.sum?`<p class="nsum">${esc(x.sum)}</p>`:''}<small><span class="badge">${esc(x.source)}</span>${x.date?esc(x.date):''}${x.verified===false?'<span title="이 매체가 이번 검색 결과에 없어 기사 주소를 확인하지 못했습니다. 제목으로 검색합니다.">· 주소 미확인, 제목 검색</span>':x.verified?'<span>· 검색 확인</span>':''}${tu&&tu!==u?` <a href="${esc(u)}" target="_blank" rel="noopener">원문</a>`:''}</small></li>`})||'<li class="note">신뢰 언론사 목록에 있는 매체의 기사를 찾지 못했습니다.</li>';
   const links=li(r.links,x=>{const u=safeUrl(x.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title||'링크')}</a>`:''});
   const papers=li(r.papers,x=>{const u=safeUrl(x.url);return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}<small>${esc(x.venue||'')}${x.date?' · '+esc(x.date):''}${x.cites?' · 인용 '+esc(x.cites):''}</small></li>`})||'<li class="note">이번 회차에 관련 논문을 찾지 못했습니다.</li>';
   $('#dossier').innerHTML=`<div class="dhead"><div><h2>${esc(r.name)}</h2><span class="chip ${l[2]}">${l[1]}</span> <span class="note">${esc(r.scope)}</span>${r.confidence?`<div class="note">평가 신뢰도 ${esc(r.confidence)}${r.dropped?` · 비신뢰 출처 ${esc(r.dropped)}건 제외`:''}</div>`:''}</div><div class="big num">${esc(r.score)}</div></div>
-  <h3>최근 정세 요약</h3><p class="lead" style="margin-top:0">${esc(r.headline)}</p><p>${esc(r.summary)}</p>${r.korea_note?`<p><b>한국 영향</b> ${esc(r.korea_note)}</p>`:''}
+  <h3>최근 정세 요약</h3><p class="lead" style="margin-top:0">${esc(r.headline)}</p><p>${esc(r.summary)}</p>${r.korea_note?`<p><b>한국 영향</b> ${esc(r.korea_note)}</p>`:''}${r.attacks?.length?`<h3>공격·피해 현황</h3><ul class="atk">${r.attacks.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
   <h3>최신 뉴스</h3><ul class="src">${news}</ul>
   ${links?`<div class="links" style="margin-top:8px">${links}</div>`:''}
   ${r.drivers?.length?`<h3>핵심 동향</h3><ul class="pl">${li(r.drivers,x=>`<li>${esc(x)}</li>`)}</ul>`:''}
@@ -515,8 +517,8 @@ let geoData=null;
 try{if(window.topojson&&window.d3){const w=JSON.parse(document.getElementById('world').textContent);geoData=topojson.feature(w,w.objects.countries).features.filter(f=>+f.id!==10)}}catch(e){geoData=null}
 const isoMap={};for(const r of REGIONS)for(const n of r.iso)isoMap[n]=r.id;
 function drawMap(){
-  const svg=$("#worldmap");if(view!=='map')return;
-  if(!geoData){$('#fig').innerHTML='<p class="note" style="padding:20px">지도를 그리지 못했습니다. 지역 순위에서 지역을 고르세요.</p>';return}
+  const svg=$("#worldmap");if(view!=='list')return;
+  if(!geoData){$('#fig').innerHTML='<p class="note" style="padding:20px">지도를 그리지 못했습니다. 아래 목록에서 지역을 고르세요.</p>';return}
   const fig=$('#fig'),W=fig.clientWidth;if(!W)return;
   // crop to where people live (no polar caps, no empty Pacific) so the map fills the card
   const crop={type:'MultiPoint',coordinates:[]};for(let x=-128;x<=180;x+=4)crop.coordinates.push([x,73],[x,-46]);for(let y=-46;y<=73;y+=4)crop.coordinates.push([-128,y],[180,y]);
@@ -567,7 +569,7 @@ function renderAll(){renderStatus();renderMapHead();renderLedger();renderDossier
 function openRegion(id){location.hash='r-'+id}
 $('#back').addEventListener('click',()=>{location.hash=view});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sheeton'))location.hash=view});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t&&(t.closest('#fig')||t.closest('#ledger')||t.closest('#tops')||t.closest('#brief')||t.closest('#alerts')||t.closest('#kw'))){openRegion(t.dataset.id)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t&&(t.closest('#fig')||t.closest('#ledger')||t.closest('#tops')||t.closest('#wbrief')||t.closest('#brief')||t.closest('#alerts')||t.closest('#kw'))){openRegion(t.dataset.id)}
   if(e.target.closest('#sideRun'))VIEWER?loadRemote(true):runAll()});
 $('#fig').addEventListener('keydown',e=>{const t=e.target.closest('.pin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openRegion(t.dataset.id)}});
 $('#fig').addEventListener('mousemove',e=>{const t=e.target.closest('[data-id]'),tip=$('#tip');if(!t){tip.classList.add('hide');return}
@@ -675,13 +677,15 @@ ${blocks}
 - 국내: ${korean||'(없음)'}
 - 목록에 없는 매체, 블로그, SNS, 출처 불명 사이트, 국영 선전 매체는 쓰지 마세요. 한 곳에서만 나온 주장은 "~라고 보도(단독 보도)"로 쓰세요.
 - korea_note는 '~영향을 미친다', '~할 수 있다' 같은 서술형으로 끝내지 말고, 영향의 방향(부정적/긍정적/제한적)을 밝힌 명사형('…으로 작용', '…요인', '…우려')으로 끝맺으세요.
+- 무력 충돌이 진행 중인 지역(예: 우크라이나 전쟁, 중동의 가자·레바논·예멘·이란 관련 공격, 수단 내전 등)은 "attacks"에 최근 1주 공격·피해 현황을 2~5개 넣으세요. 각 항목은 일시·장소·공격 수단·사상자나 시설 피해 수치를 담고, 끝에 (출처 매체, M.D)를 붙이세요. 검색 결과로 확인한 수치만 쓰고, 확인 안 되면 쓰지 마세요. 교전 측 발표는 "○○ 측 주장"으로 표시하세요. 무력 충돌이 없는 지역은 빈 배열.
+- "brief"는 오늘의 지역 브리핑 2~3문장입니다. 무력 충돌 지역은 핵심 공격·피해 수치를 한 문장 이상 넣으세요.
 - 기사 후보 목록이 있는 지역은 news를 그 목록에서만 고르고, 고른 기사의 번호를 "i"에, 제목의 자연스러운 한국어 번역을 "ko"에 넣으세요(title·url은 비워도 됩니다). 목록에 없는 기사는 넣지 마세요. 평가 근거는 Google 검색으로 더 찾아도 됩니다.
 - 점수 일관성: 직전 요소 점수에서 출발하세요. 직전 평가 이후 새로 확인된 사실이 있을 때만 해당 요소를 바꾸고, 그 사실(날짜 포함)을 change_reason에 한 문장으로 쓰세요. 새로운 사실이 없으면 직전 점수를 그대로 쓰고 change_reason은 빈 문자열로 두세요.
 
 점수 요소(각 0~20 정수): conflict=무력충돌 강도, escalation=확전 위험, diplomacy=외교 교착(진전이 있으면 낮게), powers=강대국 개입, korea=한국에 미치는 영향.
 ${keywords().length?`사용자 관심 키워드: ${keywords().join(', ')} — 해당 지역과 관련 있으면 관련 뉴스를 꼭 찾아 news에 넣으세요.\n`:''}검색으로 확인한 사실만 쓰고, 날짜와 수치는 출처 그대로 쓰세요. 문장은 한국어(기사 제목은 원문 그대로).
 다른 말 없이 JSON 하나만 출력하세요. 키는 위 지역 id(${ids.join(', ')})입니다:
-{"regions":{"<지역id>":{"headline":"한 줄 요약","change_reason":"","summary":"4~6문장","factors":{"conflict":0,"escalation":0,"diplomacy":0,"powers":0,"korea":0},"drivers":["3~5개"],"watch":["2~4개"],"news":[{"i":"기사 후보 번호(있을 때)","title":"기사 원제목","ko":"기사 제목 한국어 번역","source":"매체 이름","domain":"매체 도메인","date":"YYYY-MM-DD","url":"기사 주소(확실할 때만)"}],"papers":[관련 있는 논문 후보 번호 최대 3개],"korea_note":"한국(안보·경제·교민)에 대한 영향 한 문장, 개조식 명사형 종결(예: '…로 한국 안보에 부정적 요인으로 작용', '…로 대중 수출에 긍정적 영향으로 작용')","confidence":"높음|보통|낮음"}}}`;
+{"regions":{"<지역id>":{"headline":"한 줄 요약","change_reason":"","summary":"4~6문장","brief":"2~3문장","attacks":["공격·피해 현황 (출처, M.D)"],"factors":{"conflict":0,"escalation":0,"diplomacy":0,"powers":0,"korea":0},"drivers":["3~5개"],"watch":["2~4개"],"news":[{"i":"기사 후보 번호(있을 때)","title":"기사 원제목","ko":"기사 제목 한국어 번역","source":"매체 이름","domain":"매체 도메인","date":"YYYY-MM-DD","url":"기사 주소(확실할 때만)"}],"papers":[관련 있는 논문 후보 번호 최대 3개],"korea_note":"한국(안보·경제·교민)에 대한 영향 한 문장, 개조식 명사형 종결(예: '…로 한국 안보에 부정적 요인으로 작용', '…로 대중 수출에 긍정적 영향으로 작용')","confidence":"높음|보통|낮음"}}}`;
 }
 function reportPrompt(ids){
   const today=kstDate(Date.now());
@@ -695,6 +699,9 @@ ${ids.map(id=>`- ${id} — ${R(id).name}: ${R(id).q}`).join('\n')}
 다른 말 없이 JSON 하나만 출력하세요(지역마다 최대 4건, 최신순):
 {"reports":[{"region":"지역 id","title":"보고서 원제목","org":"기관 이름","domain":"기관 도메인","date":"YYYY-MM-DD","author":"저자(있으면)","url":"보고서 주소","summary":"핵심 내용 한국어 1~2문장"}]}`;
 }
+// open foreign articles through Google Translate's page proxy so they arrive already in Korean
+const trUrl=u=>{try{const x=new URL(u);if(/\.kr$|news\.google\.com$|translate\.goog$/.test(x.hostname))return u;
+  return `https://${x.hostname.replace(/-/g,'--').replace(/\./g,'-')}.translate.goog${x.pathname}${x.search?x.search+'&':'?'}_x_tr_sl=auto&_x_tr_tl=ko&_x_tr_hl=ko${x.hash}`}catch(e){return u}};
 const titleSearch=(t,d)=>'https://www.google.com/search?q='+encodeURIComponent(`"${t}"`+(d?` site:${d}`:''));
 const chunkDoms=chunks=>{const s=new Set();for(const c of chunks){const t=trusted(c.title)||trustedTank(c.title)||trustedByName(c.title);if(t)s.add(t.d);const h=String(c.title||'').toLowerCase().replace(/^www\./,'');if(h.includes('.'))s.add(h)}return s};
 const clamp=v=>Math.max(0,Math.min(20,Math.round(+v||0)));
@@ -730,7 +737,7 @@ function applyRegion(id,o,chunks,papers,model){
   if(!news.length)conf='낮음';
   const pick=Array.isArray(o.papers)?o.papers.map(Number).filter(i=>Number.isInteger(i)&&papers[i]).slice(0,3).map(i=>papers[i]):[];
   st.data.regions[id]={score,delta:prev&&has(prev)?score-prev.score:null,factors,
-    change_reason:reason,damped,headline:String(o.headline||''),summary:String(o.summary||''),korea_note:String(o.korea_note||'').slice(0,300),drivers:strs(o.drivers,6),watch:strs(o.watch,5),
+    change_reason:reason,damped,headline:String(o.headline||''),summary:String(o.summary||''),brief:String(o.brief||'').slice(0,600),attacks:strs(o.attacks,6).filter(a=>/\([^)]*\)\s*$/.test(a)),korea_note:String(o.korea_note||'').slice(0,300),drivers:strs(o.drivers,6),watch:strs(o.watch,5),
     news:news.map(({d,...x})=>x),links,dropped,papers:pick.length?pick:(prev?.papers||[]),confidence:conf,model,
     history:[...(prev?.history||[]),{t:now,score}].slice(-60),updatedAt:now};
 }
