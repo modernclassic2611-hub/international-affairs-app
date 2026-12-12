@@ -16,6 +16,7 @@ const prev=fs.existsSync(dataPath)?JSON.parse(fs.readFileSync(dataPath,'utf8')):
 if(process.env.SCHEDULED==='true'&&!country&&!batch&&prev.lastRunAt&&Date.now()-Date.parse(prev.lastRunAt)<8*3600e3){console.log('already updated at',prev.lastRunAt,'- skipping');process.exit(0)}
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome'});
 const page=await browser.newPage();
+await page.addInitScript(()=>{window.__iaServer=true}); // stop the app's own auto-update on open, which raced this script
 page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('[page]',m.text().slice(0,300))});
 await page.goto(pathToFileURL(path.join(here,'admin.html')).href);
 await page.evaluate(({key,cfg,prev})=>{const ia=window.__ia;Object.assign(ia.st.settings,{key,auto:false,notify:false},cfg.settings||{});Object.assign(ia.st.data,prev,{usage:undefined,lastError:null})},{key,cfg,prev});
