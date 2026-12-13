@@ -89,6 +89,9 @@ if(!country&&!batch){
 // 국가참고자료 live in docs/countries/<ISO2>.json (+ index.json), not in data.json, so the app stays light
 fs.mkdirSync(cdir,{recursive:true});
 const index=fs.existsSync(idxPath)?JSON.parse(fs.readFileSync(idxPath,'utf8')):{};
+// grounding citations are Google redirect links that expire; store the real page address instead
+async function resolveSources(map){for(const x of Object.values(map||{})){if(!/vertexaisearch\.cloud\.google\.com/.test(x.url||''))continue;
+  try{const r=await fetch(x.url,{redirect:'manual',headers:{'user-agent':UA}});const loc=r.headers.get('location');if(loc&&/^https?:\/\//.test(loc))x.url=loc}catch(e){}}}
 function saveCountry(r){fs.writeFileSync(path.join(cdir,r.c+'.json'),JSON.stringify(r));index[r.c]={c:r.c,ko:r.ko,en:r.en,createdAt:r.createdAt,off:!!r.off?.list?.length};
   fs.writeFileSync(idxPath,JSON.stringify(index));console.log('saved country',r.c,r.ko)}
 let migrated=false;if(prev.countries&&Object.keys(prev.countries).length){for(const r of Object.values(prev.countries))if(!index[r.c]||index[r.c].createdAt<r.createdAt)saveCountry(r);migrated=true}
@@ -106,11 +109,11 @@ if(batch){
   const STALE=90*864e5;
   const todo=all.filter(c=>!index[c]||Date.now()-age(c)>STALE).sort((a,b)=>(!!index[a]-!!index[b])||rank(a)-rank(b)||age(a)-age(b)).slice(0,batch);
   console.log('batch',todo.join(' '),'| done',Object.keys(index).length,'/',all.length);let n=0,fails=0;
-  for(const c of todo){const t0=Date.now();const o=await buildOne(c);if(o.r){saveCountry(o.r);n++}else{fails++;console.log('country failed',c,o.err);if(/한도|limit|quota|API key|credit|billing|PERMISSION/i.test(o.err||''))break}
+  for(const c of todo){const t0=Date.now();const o=await buildOne(c);if(o.r){await resolveSources(o.r.sources);await resolveSources(o.r.off?.sources);saveCountry(o.r);n++}else{fails++;console.log('country failed',c,o.err);if(/한도|limit|quota|API key|credit|billing|PERMISSION/i.test(o.err||''))break}
     console.log(c,Math.round((Date.now()-t0)/1000)+'s')}
   ok=n>0||!todo.length?true:'no country built ('+fails+' failed)';
 }else if(country){
-  const o=await buildOne(country);if(o.r){saveCountry(o.r);ok=true}else ok=o.err;
+  const o=await buildOne(country);if(o.r){await resolveSources(o.r.sources);await resolveSources(o.r.off?.sources);saveCountry(o.r);ok=true}else ok=o.err;
 }else{
   ok=await page.evaluate(async()=>{const ia=window.__ia,b=ia.st.data.lastRunAt;await ia.runAll();return ia.st.data.lastRunAt!==b?true:(ia.st.data.lastError||'nothing updated')});
 }
