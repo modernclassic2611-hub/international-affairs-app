@@ -12,8 +12,9 @@ const batch=Math.max(0,parseInt(process.env.BATCH||'0',10)||0);
 const cdir=path.join(here,'..','docs','countries'),idxPath=path.join(cdir,'index.json');
 const cfg=fs.existsSync(path.join(here,'config.json'))?JSON.parse(fs.readFileSync(path.join(here,'config.json'),'utf8')):{};
 const prev=fs.existsSync(dataPath)?JSON.parse(fs.readFileSync(dataPath,'utf8')):{};
-// GitHub sometimes skips scheduled runs, so the workflow has retry times; a retry does nothing if today's update already ran
-if(process.env.SCHEDULED==='true'&&!country&&!batch&&prev.lastRunAt&&Date.now()-Date.parse(prev.lastRunAt)<8*3600e3){console.log('already updated at',prev.lastRunAt,'- skipping');process.exit(0)}
+// GitHub starts scheduled runs late, so the workflow runs hourly; update once per day on the first run after 06:00 KST (21:00 UTC)
+if(process.env.SCHEDULED==='true'&&!country&&!batch){const slot=new Date();slot.setUTCHours(21,0,0,0);if(slot>new Date())slot.setUTCDate(slot.getUTCDate()-1);
+  if(prev.lastRunAt&&Date.parse(prev.lastRunAt)>=slot.getTime()){console.log('already updated at',prev.lastRunAt,'(slot',slot.toISOString()+') - skipping');process.exit(0)}}
 // ---- news: real article address, Korean title and a short Korean summary written only from the article text ----
 const UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));

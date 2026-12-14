@@ -1,9 +1,9 @@
 name: 업데이트
 on:
   schedule:
-    - cron: '17 21 * * *'  # 06:17 KST
-    - cron: '47 22 * * *'  # 07:47 KST, retry if GitHub skipped the first
-    - cron: '17 1 * * *'   # 10:17 KST, last retry
+    # GitHub starts scheduled runs late (often by many hours), so check every hour;
+    # the script only updates once per day, on the first run after 06:00 KST
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       country:
