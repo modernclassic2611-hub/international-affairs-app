@@ -93,10 +93,18 @@ const index=fs.existsSync(idxPath)?JSON.parse(fs.readFileSync(idxPath,'utf8')):{
 // grounding citations are Google redirect links that expire; store the real page address instead
 async function resolveSources(map){for(const x of Object.values(map||{})){if(!/vertexaisearch\.cloud\.google\.com/.test(x.url||''))continue;
   try{const r=await fetch(x.url,{redirect:'manual',headers:{'user-agent':UA}});const loc=r.headers.get('location');if(loc&&/^https?:\/\//.test(loc))x.url=loc}catch(e){}}}
-function saveCountry(r){fs.writeFileSync(path.join(cdir,r.c+'.json'),JSON.stringify(r));index[r.c]={c:r.c,ko:r.ko,en:r.en,createdAt:r.createdAt,off:!!r.off?.list?.length};
-  fs.writeFileSync(idxPath,JSON.stringify(index));console.log('saved country',r.c,r.ko)}
+function saveCountry(r){fs.writeFileSync(path.join(cdir,r.c+'.json'),JSON.stringify(r));index[r.c]={c:r.c,ko:r.ko,en:r.en,createdAt:r.createdAt,off:!!r.off?.list?.length,n:filled(r)};
+  fs.writeFileSync(idxPath,JSON.stringify(index));console.log('saved country',r.c,r.ko,'filled',index[r.c].n,'blanked',r.dropped,'officials',r.off?.list?.length||0)}
 let migrated=false;if(prev.countries&&Object.keys(prev.countries).length){for(const r of Object.values(prev.countries))if(!index[r.c]||index[r.c].createdAt<r.createdAt)saveCountry(r);migrated=true}
+// World Bank refuses the headless page's file:// origin (CORS), so fetch it here and hand it over
+const WBI={pop:'SP.POP.TOTL',area:'AG.SRF.TOTL.K2',gdp:'NY.GDP.MKTP.CD',gdppc:'NY.GDP.PCAP.CD',mil:'MS.MIL.XPND.CD',milgdp:'MS.MIL.XPND.GD.ZS',troops:'MS.MIL.TOTL.P1'};
+async function wbNode(c){const out={};await Promise.all(Object.entries(WBI).map(async([k,id])=>{try{const r=await fetch(`https://api.worldbank.org/v2/country/${c}/indicator/${id}?format=json&mrnev=1`);if(!r.ok)return;
+  const v=(await r.json())?.[1]?.[0];if(v&&v.value!=null)out[k]={v:+v.value,y:v.date,url:`https://data.worldbank.org/indicator/${id}?locations=${c}`}}catch(e){}}));return out}
+// how many items actually got filled (shown in the log, kept in index.json so thin results get rebuilt)
+const filled=r=>{let n=0;JSON.stringify(r.sec||{},(k,v)=>{if(k==='t'&&String(v||'').trim())n++;return v});return n};
 async function buildOne(c){
+  const wb=await wbNode(c);console.log('worldbank',c,Object.keys(wb).length+'/7');
+  await page.evaluate(([c,wb])=>{(window.__iaWB=window.__iaWB||{})[c]=wb},[c,wb]);
   return page.evaluate(async c=>{const ia=window.__ia,co=ia.findCountry(c);if(!co)return {err:'unknown country: '+c};ia.st.data.countries={};
     await ia.buildRef(co);const r=ia.st.data.countries?.[co.c];return r?{r}:{err:document.querySelector('#refMsg').textContent}},c);
 }
@@ -108,7 +116,8 @@ if(batch){
   const all=(major||PRIORITY).filter(c=>known.has(c)); // Jay 12-11: 51 major countries only (list kept in the app as MAJOR)
   const age=c=>index[c]?Date.parse(index[c].createdAt):0,rank=c=>{const i=PRIORITY.indexOf(c);return i<0?999:i};
   const STALE=90*864e5;
-  const todo=all.filter(c=>!index[c]||Date.now()-age(c)>STALE).sort((a,b)=>(!!index[a]-!!index[b])||rank(a)-rank(b)||age(a)-age(b)).slice(0,batch);
+  const thin=c=>index[c]&&!(index[c].n>=15); // older files without a count, or mostly blank ones, are built again
+  const todo=all.filter(c=>!index[c]||thin(c)||Date.now()-age(c)>STALE).sort((a,b)=>(!!index[a]-!!index[b])||rank(a)-rank(b)||age(a)-age(b)).slice(0,batch);
   console.log('batch',todo.join(' '),'| done',Object.keys(index).length,'/',all.length);let n=0,fails=0;
   for(const c of todo){const t0=Date.now();const o=await buildOne(c);if(o.r){await resolveSources(o.r.sources);await resolveSources(o.r.off?.sources);saveCountry(o.r);n++}else{fails++;console.log('country failed',c,o.err);if(/한도|limit|quota|API key|credit|billing|PERMISSION/i.test(o.err||''))break}
     console.log(c,Math.round((Date.now()-t0)/1000)+'s')}
